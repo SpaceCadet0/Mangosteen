@@ -25,7 +25,7 @@ enum OutputNaming {
 
     static func baseName(of url: URL) -> String {
         let name = url.lastPathComponent
-        for doubleExtension in [".tar.gz", ".tar.bz2", ".tar.xz"] where name.lowercased().hasSuffix(doubleExtension) {
+        for doubleExtension in [".tar.gz", ".tar.bz2", ".tar.xz", ".fb2.zip"] where name.lowercased().hasSuffix(doubleExtension) {
             return String(name.dropLast(doubleExtension.count))
         }
         return url.deletingPathExtension().lastPathComponent

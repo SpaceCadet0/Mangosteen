@@ -77,7 +77,7 @@ enum DocumentConverter {
     /// The HTML importer uses WebKit and must run on the main thread. The page is made offline first: WebKit would
     /// otherwise fetch remote pictures and stylesheets (a tracking pixel learns when the file was opened) and embed
     /// local files from anywhere on disk.
-    private static func readHTML(_ data: Data, baseURL: URL) throws -> NSAttributedString {
+    static func readHTML(_ data: Data, baseURL: URL) throws -> NSAttributedString {
         let html = String(data: data, encoding: .utf8) ?? String(decoding: data, as: UTF8.self)
         let data = Data(offlineHTML(html, folder: baseURL).utf8)
         let options: [NSAttributedString.DocumentReadingOptionKey: Any] = [

@@ -3,7 +3,7 @@ import Foundation
 /// Which output formats are offered for which inputs.
 enum FormatCatalog {
     /// ICO, ICNS, PSD, TGA and OpenEXR are written by ImageIO too; their slices start on the wheel's back.
-    static let imageOutputs: [FileFormat] = [.png, .jpg, .webp, .heic, .tiff, .avif, .gif, .pdf, .ico, .icns, .psd, .tga, .exr]
+    static let imageOutputs: [FileFormat] = [.png, .jpg, .webp, .heic, .tiff, .avif, .gif, .pdf, .favicon, .ico, .icns, .psd, .tga, .exr]
     /// Formats an edited image is saved back in; BMP is not offered on the wheel but is still kept. Icons, layered
     /// and HDR formats are saved as PNG: an edit would flatten them anyway.
     static let editableImageFormats: [FileFormat] = [.png, .jpg, .webp, .heic, .tiff, .avif, .gif, .bmp]
@@ -14,7 +14,8 @@ enum FormatCatalog {
         if editableImageFormats.contains(source) { return source }
         return source == .raw || source == .jxl ? .heic : .png
     }
-    static let documentOutputs: [FileFormat] = [.pdf, .docx, .odt, .rtf, .rtfd, .txt, .md, .html]
+    /// Books (EPUB, FB2) convert like documents, and documents become one-chapter books.
+    static let documentOutputs: [FileFormat] = [.pdf, .docx, .odt, .rtf, .rtfd, .txt, .md, .html, .epub, .fb2]
     static let pdfOutputs: [FileFormat] = [.png, .jpg, .txt, .md, .rtf, .docx, .html]
     static let subtitleOutputs: [FileFormat] = [.srt, .vtt, .ass, .txt]
     static let tableOutputs: [FileFormat] = [.csv, .tsv, .xlsx, .json]
@@ -24,8 +25,8 @@ enum FormatCatalog {
 
     /// Order of segments on the wheel when the selection mixes kinds of files.
     private static let displayOrder: [FileFormat] = [
-        .png, .jpg, .webp, .heic, .tiff, .avif, .gif, .pdf, .ico, .icns, .psd, .tga, .exr,
-        .docx, .odt, .rtf, .rtfd, .txt, .md, .html,
+        .png, .jpg, .webp, .heic, .tiff, .avif, .gif, .pdf, .favicon, .ico, .icns, .psd, .tga, .exr,
+        .docx, .odt, .rtf, .rtfd, .txt, .md, .html, .epub, .fb2,
         .srt, .vtt, .ass, .csv, .tsv, .xlsx, .json,
         .mp4, .mov, .mkv, .webm, .avi, .wmv,
         .mp3, .m4a, .wav, .flac, .ogg, .opus, .aiff, .wma,

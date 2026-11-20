@@ -24,7 +24,7 @@ enum WheelLayout {
     static let defaultBack: Set<String> = [
         "tool.extractSubtitles", "tool.speechSubtitles", "tool.trace", "tool.removeBars", "tool.hdrToSDR",
         "tool.pagesPerSheet", "tool.livePhoto",
-        "convert.ico", "convert.icns", "convert.psd", "convert.tga", "convert.exr", "convert.7z", "convert.iso",
+        "convert.favicon", "convert.ico", "convert.icns", "convert.psd", "convert.tga", "convert.exr", "convert.7z", "convert.iso",
     ]
 
     static func placement(of id: String, choices: [String: SlicePlacement]) -> SlicePlacement {

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds a self-contained Release of Mangosteen (ffmpeg, ffprobe, cwebp and gif2webp inside the app).
+# Builds a self-contained Release of Mangosteen (ffmpeg, ffprobe, cwebp, gif2webp and vtracer inside the app).
 #   scripts/release.sh            build into build.noindex/release
 #   scripts/release.sh --install  build, then replace /Applications/Mangosteen.app and start it
 set -euo pipefail
@@ -15,6 +15,7 @@ codesign --force --sign - "$APP"
 # The bundled tools must start on their own.
 "$APP/Contents/Resources/Tools/ffmpeg" -hide_banner -version | head -1
 "$APP/Contents/Resources/Tools/cwebp" -version > /dev/null
+"$APP/Contents/Resources/Tools/vtracer" --version > /dev/null
 du -sh "$APP"
 
 if [ "${1:-}" = "--install" ]; then

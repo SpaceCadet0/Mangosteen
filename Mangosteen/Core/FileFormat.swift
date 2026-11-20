@@ -21,10 +21,14 @@ enum FileFormat: String, CaseIterable, Identifiable {
     case jpg, png, webp, heic, tiff, avif, bmp, gif
     // Images (read only). `raw` stands for every camera RAW extension; RAW and JPEG XL are decoded by macOS.
     case svg, ico, icns, psd, jp2, tga, exr, raw, jxl, dds
+    /// A website's set of icons (ICO, PNGs, manifest) in one ZIP; written, never read.
+    case favicon
     case dicom = "dcm"
     case pdf
     // Documents
     case docx, doc, odt, rtf, rtfd, txt, md, html
+    // Electronic books.
+    case epub, fb2
     // Subtitles
     case srt, vtt, ass
     // Tables (JSON as an array of objects)
@@ -46,6 +50,7 @@ enum FileFormat: String, CaseIterable, Identifiable {
     var fileExtension: String {
         switch self {
         case .tgz: "tar.gz"
+        case .favicon: "zip"
         case .txz: "tar.xz"
         case .tbz: "tar.bz2"
         default: rawValue
@@ -59,6 +64,7 @@ enum FileFormat: String, CaseIterable, Identifiable {
         case .jp2: "JPEG 2000"
         case .jxl: "JPEG XL"
         case .dicom: "DICOM"
+        case .favicon: "Favicon"
         case .md: "Markdown"
         case .tgz: "TAR.GZ"
         case .txz: "TAR.XZ"
@@ -74,7 +80,7 @@ enum FileFormat: String, CaseIterable, Identifiable {
     var category: FormatCategory {
         switch self {
         case .pdf: .pdf
-        case .docx, .doc, .odt, .rtf, .rtfd, .txt, .md, .html: .document
+        case .docx, .doc, .odt, .rtf, .rtfd, .txt, .md, .html, .epub, .fb2: .document
         case .srt, .vtt, .ass: .subtitle
         case .csv, .tsv, .xlsx, .json: .table
         case .zip, .tar, .tgz, .sevenZip, .rar, .iso, .txz, .tbz, .gz, .cab, .dmg: .archive
@@ -104,8 +110,12 @@ enum FileFormat: String, CaseIterable, Identifiable {
         case .raw: .rawImage
         case .jxl: UTType("public.jpeg-xl") ?? Self.byExtension("jxl")
         case .dds: UTType("com.microsoft.dds") ?? Self.byExtension("dds")
+        // Not the ZIP type: a ZIP found by content type must not pass for a favicon set.
+        case .favicon: Self.byExtension("favicon")
         case .dicom: UTType("org.nema.dicom") ?? Self.byExtension("dcm")
         case .pdf: .pdf
+        case .epub: UTType("org.idpf.epub-container") ?? Self.byExtension("epub")
+        case .fb2: Self.byExtension("fb2")
         case .docx: UTType("org.openxmlformats.wordprocessingml.document") ?? .data
         case .doc: UTType("com.microsoft.word.doc") ?? .data
         case .odt: UTType("org.oasis-open.opendocument.text") ?? .data
@@ -167,9 +177,9 @@ enum FileFormat: String, CaseIterable, Identifiable {
 
     var symbolName: String {
         switch category {
-        case .image: "photo"
+        case .image: self == .favicon ? "globe" : "photo"
         case .pdf: "doc.richtext"
-        case .document: self == .html ? "chevron.left.forwardslash.chevron.right" : "doc.text"
+        case .document: self == .html ? "chevron.left.forwardslash.chevron.right" : self == .epub || self == .fb2 ? "book" : "doc.text"
         case .subtitle: "captions.bubble"
         case .table: "tablecells"
         case .archive: "archivebox"
@@ -222,6 +232,8 @@ enum FileFormat: String, CaseIterable, Identifiable {
     static func detect(_ url: URL) -> FileFormat? {
         let name = url.lastPathComponent.lowercased()
         if name.hasSuffix(".tar.gz") || name.hasSuffix(".tgz") { return .tgz }
+        // FictionBook is often passed around zipped.
+        if name.hasSuffix(".fb2.zip") { return .fb2 }
         if name.hasSuffix(".tar.xz") || name.hasSuffix(".txz") { return .txz }
         if name.hasSuffix(".tar.bz2") || name.hasSuffix(".tbz2") || name.hasSuffix(".tbz") { return .tbz }
         let ext = url.pathExtension.lowercased()
@@ -234,7 +246,7 @@ enum FileFormat: String, CaseIterable, Identifiable {
             // Never fall back to the content type: macOS calls every .ts file a transport stream.
             return isTransportStream(url) ? (ext == "ts" ? .ts : .m2ts) : nil
         }
-        if let format = FileFormat(rawValue: ext) ?? extensionAliases[ext], format != .raw {
+        if let format = FileFormat(rawValue: ext) ?? extensionAliases[ext], format != .raw, format != .favicon {
             return format
         }
         guard let type = try? url.resourceValues(forKeys: [.contentTypeKey]).contentType else {

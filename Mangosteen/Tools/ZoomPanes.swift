@@ -241,7 +241,7 @@ private final class VectorDocument: PanningDocument {
         for layer in result.layers {
             context.addPath(layer.path)
             context.setFillColor(CGColor(colorSpace: space, components: [layer.color.red, layer.color.green, layer.color.blue, 1])!)
-            context.fillPath(using: .evenOdd)
+            context.fillPath(using: layer.evenOdd ? .evenOdd : .winding)
         }
         context.restoreGState()
     }

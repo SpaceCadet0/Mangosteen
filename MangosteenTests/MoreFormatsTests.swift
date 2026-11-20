@@ -99,6 +99,63 @@ final class MoreFormatsTests: XCTestCase {
         XCTAssertNil(try? FileManager.default.contentsOfDirectory(atPath: unpacked.path).first { $0.hasPrefix(".") })
     }
 
+    func testAFaviconSetIsPackedForTheWeb() throws {
+        // A wide picture on a transparent background.
+        let context = CGContext(data: nil, width: 300, height: 200, bitsPerComponent: 8, bytesPerRow: 0,
+                                space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+        context.setFillColor(CGColor(red: 0.8, green: 0.1, blue: 0.2, alpha: 1))
+        context.fill(CGRect(x: 50, y: 25, width: 200, height: 150))
+        let source = folder.appendingPathComponent("logo.png")
+        let writer = CGImageDestinationCreateWithURL(source as CFURL, "public.png" as CFString, 1, nil)!
+        CGImageDestinationAddImage(writer, context.makeImage()!, nil)
+        XCTAssertTrue(CGImageDestinationFinalize(writer))
+
+        XCTAssertTrue(FormatCatalog.targets(for: .png).contains(.favicon))
+        XCTAssertNil(FileFormat.detect(URL(fileURLWithPath: "/tmp/x.favicon")), "only ever written")
+        let archive = try XCTUnwrap(Converter.convert(source, to: .favicon, options: ConversionOptions()))
+        XCTAssertEqual(archive.lastPathComponent, "logo - favicon.zip")
+        let files = try ZipArchive.read(Data(contentsOf: archive))
+        XCTAssertEqual(Set(files.keys), [
+            "favicon.ico", "favicon-16x16.png", "favicon-32x32.png", "apple-touch-icon.png",
+            "android-chrome-192x192.png", "android-chrome-512x512.png", "android-chrome-maskable-512x512.png",
+            "site.webmanifest", "html-tags.txt",
+        ])
+
+        func image(_ name: String) throws -> CGImage {
+            let source = try XCTUnwrap(CGImageSourceCreateWithData(XCTUnwrap(files[name]) as CFData, nil))
+            return try XCTUnwrap(CGImageSourceCreateImageAtIndex(source, 0, nil))
+        }
+        func corner(_ image: CGImage) -> (alpha: UInt8, red: UInt8) {
+            let pixel = CGContext(data: nil, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4,
+                                  space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                  bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+            pixel.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+            let bytes = pixel.data!.assumingMemoryBound(to: UInt8.self)
+            return (bytes[3], bytes[0])
+        }
+        for (name, side) in [("favicon-16x16.png", 16), ("favicon-32x32.png", 32), ("apple-touch-icon.png", 180),
+                             ("android-chrome-192x192.png", 192), ("android-chrome-512x512.png", 512)] {
+            let icon = try image(name)
+            XCTAssertEqual([icon.width, icon.height], [side, side], name)
+        }
+        XCTAssertEqual(corner(try image("android-chrome-512x512.png")).alpha, 0, "transparency kept where allowed")
+        XCTAssertEqual(corner(try image("apple-touch-icon.png")).alpha, 255, "iOS needs an opaque icon")
+        XCTAssertEqual(corner(try image("android-chrome-maskable-512x512.png")).red, 255, "room on the white background")
+
+        let ico = try XCTUnwrap(CGImageSourceCreateWithData(XCTUnwrap(files["favicon.ico"]) as CFData, nil))
+        let sides = (0..<CGImageSourceGetCount(ico)).compactMap {
+            (CGImageSourceCopyPropertiesAtIndex(ico, $0, nil) as? [CFString: Any])?[kCGImagePropertyPixelWidth] as? Int
+        }
+        XCTAssertEqual(Set(sides), [16, 32, 48])
+
+        let manifest = try XCTUnwrap(JSONSerialization.jsonObject(with: XCTUnwrap(files["site.webmanifest"])) as? [String: Any])
+        XCTAssertEqual(manifest["name"] as? String, "logo")
+        XCTAssertEqual(manifest["theme_color"] as? String, "#ffffff")
+        XCTAssertEqual((manifest["icons"] as? [[String: String]])?.map { $0["src"] ?? "" },
+                       ["android-chrome-192x192.png", "android-chrome-512x512.png", "android-chrome-maskable-512x512.png"])
+    }
+
     func testNewReadOnlyFormatsAreRecognised() {
         XCTAssertEqual(FileFormat.detect(URL(fileURLWithPath: "/tmp/scan.dcm")), .dicom)
         XCTAssertEqual(FileFormat.detect(URL(fileURLWithPath: "/tmp/texture.dds")), .dds)
@@ -108,6 +165,7 @@ final class MoreFormatsTests: XCTestCase {
         XCTAssertTrue(FormatCatalog.targets(for: .dmg).contains(.zip))
         // New slices start on the back so the familiar faces stay as they were.
         XCTAssertEqual(WheelLayout.placement(of: "convert.icns", choices: [:]), .back)
+        XCTAssertEqual(WheelLayout.placement(of: "convert.favicon", choices: [:]), .back)
         XCTAssertEqual(WheelLayout.placement(of: "convert.png", choices: [:]), .front)
     }
 }

@@ -37,6 +37,8 @@ enum VectorTracer {
         var color: RGB
         /// In picture coordinates, y down (as in SVG).
         var path: CGPath
+        /// Our own tracing tells holes apart by even-odd filling; vtracer winds holes the other way (nonzero).
+        var evenOdd = true
     }
 
     struct Result {
@@ -54,6 +56,11 @@ enum VectorTracer {
     /// stops early.
     static func trace(_ image: CGImage, options: Options, isCancelled: () -> Bool = { false }) throws -> Result {
         let size = CGSize(width: image.width, height: image.height)
+        // Colours go to vtracer when the app carries it: its curve fitting is smoother and its colour clustering
+        // keeps soft shading that a fixed palette flattens.
+        if options.colors > 1, ExternalTool.isAvailable(VTracer.tool) {
+            return try VTracer.trace(image, options: options, isCancelled: isCancelled)
+        }
         let pixels = try Pixels(image, maxSide: workingSize)
         let scale = CGFloat(image.width) / CGFloat(pixels.width)
 
@@ -108,7 +115,8 @@ enum VectorTracer {
             #"<svg xmlns="http://www.w3.org/2000/svg" width="\#(width)" height="\#(height)" viewBox="0 0 \#(width) \#(height)">"#,
         ]
         for layer in result.layers {
-            lines.append(#"<path fill="\#(layer.color.hex)" fill-rule="evenodd" d="\#(pathData(layer.path))"/>"#)
+            let rule = layer.evenOdd ? #" fill-rule="evenodd""# : ""
+            lines.append(#"<path fill="\#(layer.color.hex)"\#(rule) d="\#(pathData(layer.path))"/>"#)
         }
         lines.append("</svg>")
         return lines.joined(separator: "\n") + "\n"
@@ -165,7 +173,7 @@ enum VectorTracer {
             // SVG colours are sRGB.
             context.setFillColor(CGColor(colorSpace: CGColorSpace(name: CGColorSpace.sRGB)!,
                                          components: [layer.color.red, layer.color.green, layer.color.blue, 1])!)
-            context.fillPath(using: .evenOdd)
+            context.fillPath(using: layer.evenOdd ? .evenOdd : .winding)
         }
         return context.makeImage()
     }

@@ -51,6 +51,7 @@
 "{name} — имя оригинала, {date} — дата, {time} — время, {format} — формат результата. Если имя занято, добавляется номер: «фото 2»." = "{name} is the original's name, {date} the date, {time} the time, {format} the result's format. If the name is taken, a number is added: “photo 2”.";
 "«%@» защищён паролем." = "“%@” is password protected.";
 "«%@» не читается как JSON." = "“%@” cannot be read as JSON.";
+"«%@» не читается как электронная книга." = "“%@” cannot be read as an e-book.";
 "«%@» снято не в HDR — переводить нечего." = "“%@” is not HDR, so there is nothing to convert.";
 "«В вектор» превращает логотип, рисунок или скан в SVG — чёрно-белый или до 16 цветов, с белым фоном или без него. В предпросмотре оригинал и результат рядом: колёсико приближает, перетаскивание двигает, чтобы сравнить детали." = "“To vector” turns a logo, drawing or scan into SVG — black and white or up to 16 colours, with or without a white background. The preview shows the original and the result side by side: the scroll wheel zooms and dragging moves, to compare the details.";
 "«Речь в текст» на колесе инструментов делает SRT, VTT или ASS из того, что говорят в видео и аудио. Речь распознаётся на этом Mac, ничего не отправляется в сеть." = "“Speech to text” on the Tools wheel makes SRT, VTT or ASS from what is said in video and audio. Speech is recognised on this Mac; nothing is sent over the network.";
@@ -129,6 +130,7 @@
 "Высота кадра" = "Frame height";
 "Выцветание" = "Fade";
 "Геопозиция" = "Location";
+"Глава %lld" = "Chapter %lld";
 "Главное фото" = "Featured";
 "Год" = "Year";
 "Голос звучит естественно при любой скорости." = "Voices sound natural at any speed.";
@@ -307,6 +309,7 @@
 "Не удалось сохранить видео: %@" = "Could not save the video: %@";
 "Не удалось сохранить файл в формате %@." = "Could not save the file as %@.";
 "Недавние результаты" = "Recent Results";
+"Неизвестный автор" = "Unknown author";
 "Неизвестный формат файла «%@»." = "Unknown file format: “%@”.";
 "Непрозрачность" = "Opacity";
 "Несколько страниц PDF на листе и деление по диапазонам «1-3, 8, 12-»; видео без чёрных полос и HDR → SDR; метаданные видео, аудио и PDF; видео из Live Photo; миниатюры и «Открыть в» в недавних результатах." = "Several PDF pages per sheet and splitting by ranges like “1-3, 8, 12-”; video without black bars and HDR → SDR; metadata for video, audio and PDF; video from Live Photos; thumbnails and “Open With” in recent results.";
@@ -401,6 +404,7 @@
 "Пресет" = "Preset";
 "Применить" = "Apply";
 "Пример" = "Example";
+"Примечания" = "Notes";
 "Пробел — прослушать с пиками, ⏎ — пик по курсору." = "Space — listen with bleeps, ⏎ — bleep at playhead.";
 "Проверить кадр" = "Check frame";
 "Проверить обновления…" = "Check for Updates…";

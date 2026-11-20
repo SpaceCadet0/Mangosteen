@@ -56,6 +56,14 @@ enum Converter {
         let directory = input.deletingLastPathComponent()
         let baseName = OutputNaming.baseName(of: input)
 
+        // A favicon is a set of files for a website, packed as "<name> - favicon.zip".
+        if target == .favicon {
+            return try OutputNaming.writeAtomically(directory: directory, baseName: "\(baseName) - favicon",
+                                                    pathExtension: "zip") { output in
+                try Favicon.archive(from: input, name: baseName).write(to: output)
+            }
+        }
+
         // Several PDF pages become a folder of images.
         if source == .pdf, target.category == .image, try PDFConverter.pageCount(input) > 1 {
             return try OutputNaming.writeAtomically(
@@ -95,6 +103,8 @@ enum Converter {
                 try ImageConverter.convert(input, to: target, output: output, options: options)
             case .pdf:
                 try PDFConverter.convert(input, to: target, output: output, options: options)
+            case .document where BookConverter.involves(source, target):
+                try BookConverter.convert(input, from: source, to: target, output: output)
             case .document:
                 try DocumentConverter.convert(input, from: source, to: target, output: output)
             case .subtitle:

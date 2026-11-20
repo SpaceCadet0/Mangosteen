@@ -13,6 +13,8 @@ import subprocess
 import sys
 
 TOOLS = ["ffmpeg", "ffprobe", "cwebp", "gif2webp"]
+# Tools kept in the repository rather than taken from Homebrew (vtracer has no formula).
+VENDORED = {"vtracer": os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Vendor", "vtracer", "vtracer")}
 SEARCH = ["/opt/homebrew/bin", "/usr/local/bin"]
 SYSTEM_PREFIXES = ("/usr/lib/", "/System/")
 
@@ -78,6 +80,11 @@ def main():
             raise SystemExit(f"{tool} not found; install it with Homebrew first")
         bundle(os.path.realpath(source), os.path.join(tools_dir, tool))
 
+    for tool, source in VENDORED.items():
+        if not os.path.exists(source):
+            raise SystemExit(f"{tool} not found at {source}")
+        bundle(os.path.realpath(source), os.path.join(tools_dir, tool))
+
     while pending:
         original = pending.pop()
         bundled = copied[original]
@@ -103,7 +110,7 @@ def main():
     if leftovers:
         raise SystemExit("unbundled references:\n" + "\n".join(leftovers))
     libraries = len([p for p in copied.values() if os.path.dirname(p) == lib_dir])
-    print(f"bundled {len(TOOLS)} tools and {libraries} libraries into {tools_dir}")
+    print(f"bundled {len(TOOLS) + len(VENDORED)} tools and {libraries} libraries into {tools_dir}")
 
 
 if __name__ == "__main__":

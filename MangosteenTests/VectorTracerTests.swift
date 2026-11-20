@@ -123,7 +123,7 @@ final class VectorTracerTests: XCTestCase {
 
     func testColoursAreFoundAndStackedWithoutGaps() throws {
         let result = try VectorTracer.trace(picture(), options: VectorTracer.Options(colors: 3, detail: 0.8))
-        XCTAssertEqual(result.layers.count, 3)
+        XCTAssertEqual(Set(result.layers.map(\.color.hex)).count, 3, "white, black and red")
         let image = try XCTUnwrap(VectorTracer.render(result, maxSide: 400))
         let red = color(image, 290, 150), original = color(picture(), 290, 150)
         XCTAssertEqual(red.r, original.r, accuracy: 0.03)
@@ -159,6 +159,21 @@ final class VectorTracerTests: XCTestCase {
         XCTAssertGreaterThan(color(rendered, 80 * scale, 80 * scale).a, 0.9)
         let hole = color(rendered, 120 * scale, 120 * scale)
         XCTAssertGreaterThan(hole.r + hole.g + hole.b, 2.8, "the hole shows the white paper")
+    }
+
+    func testSVGPathDataIsReadLikeABrowser() {
+        XCTAssertEqual(PathData.tokens("M1-.5.5e1,2"), [.command("M"), .number(1), .number(-0.5), .number(5), .number(2)])
+        // A 10×10 square written with relative commands, implicit lines after the move, H and V.
+        let square = PathData.path("m10 10 10 0v10h-10z")
+        XCTAssertEqual(square.boundingBoxOfPath, CGRect(x: 10, y: 10, width: 10, height: 10))
+        // A smooth cubic mirrors the previous control point.
+        let curve = PathData.path("M0 0C0 10 10 10 10 0S20-10 20 0")
+        XCTAssertEqual(curve.currentPoint, CGPoint(x: 20, y: 0))
+        let layers = VTracer.parse(##"<svg><path d="M0 0h4v4h-4Z" fill="#E61A1A" transform="translate(2,3)"/></svg>"##, scale: 2)
+        XCTAssertEqual(layers.count, 1)
+        XCTAssertEqual(layers[0].color.hex, "#e61a1a")
+        XCTAssertEqual(layers[0].path.boundingBoxOfPath, CGRect(x: 4, y: 6, width: 8, height: 8))
+        XCTAssertFalse(layers[0].evenOdd)
     }
 
     func testPathDataIsCompact() {

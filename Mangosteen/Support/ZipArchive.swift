@@ -89,14 +89,15 @@ enum ZipArchive {
         return entries
     }
 
-    /// Builds an archive from `(path, contents)` pairs, in the given order, deflating each entry.
-    static func write(_ entries: [(path: String, data: Data)]) -> Data {
+    /// Builds an archive from `(path, contents)` pairs, in the given order, deflating each entry except those in
+    /// `stored` (an EPUB's "mimetype" must be stored as it is).
+    static func write(_ entries: [(path: String, data: Data)], stored: Set<String> = []) -> Data {
         var archive = Data()
         var directory = Data()
         for (path, contents) in entries {
             let name = Data(path.utf8)
             let deflated = deflate(contents)
-            let useDeflate = deflated.map { $0.count < contents.count } ?? false
+            let useDeflate = !stored.contains(path) && (deflated.map { $0.count < contents.count } ?? false)
             let payload = useDeflate ? deflated! : contents
             let crc = CRC32.checksum(contents)
             let offset = UInt32(archive.count)

@@ -467,6 +467,15 @@
   "zh-Hans": "无法将“%@”读取为 JSON。",
   "ja": "「%@」を JSON として読み込めません。"
  },
+ "«%@» не читается как электронная книга.": {
+  "en": "“%@” cannot be read as an e-book.",
+  "es": "«%@» no se puede leer como libro electrónico.",
+  "de": "„%@“ kann nicht als E-Book gelesen werden.",
+  "fr": "« %@ » ne peut pas être lu comme un livre numérique.",
+  "pt-BR": "“%@” não pode ser lido como livro digital.",
+  "zh-Hans": "无法将“%@”读取为电子书。",
+  "ja": "「%@」を電子書籍として読み込めません。"
+ },
  "«%@» снято не в HDR — переводить нечего.": {
   "en": "“%@” is not HDR, so there is nothing to convert.",
   "es": "«%@» no está en HDR, no hay nada que convertir.",
@@ -1168,6 +1177,15 @@
   "pt-BR": "Localização",
   "zh-Hans": "位置",
   "ja": "位置情報"
+ },
+ "Глава %lld": {
+  "en": "Chapter %lld",
+  "es": "Capítulo %lld",
+  "de": "Kapitel %lld",
+  "fr": "Chapitre %lld",
+  "pt-BR": "Capítulo %lld",
+  "zh-Hans": "第 %lld 章",
+  "ja": "第 %lld 章"
  },
  "Главное фото": {
   "en": "Featured",
@@ -2771,6 +2789,15 @@
   "zh-Hans": "最近的结果",
   "ja": "最近の結果"
  },
+ "Неизвестный автор": {
+  "en": "Unknown author",
+  "es": "Autor desconocido",
+  "de": "Unbekannter Autor",
+  "fr": "Auteur inconnu",
+  "pt-BR": "Autor desconhecido",
+  "zh-Hans": "未知作者",
+  "ja": "著者不明"
+ },
  "Неизвестный формат файла «%@».": {
   "en": "Unknown file format: “%@”.",
   "es": "Formato de archivo desconocido: «%@».",
@@ -3616,6 +3643,15 @@
   "pt-BR": "Exemplo",
   "zh-Hans": "示例",
   "ja": "例"
+ },
+ "Примечания": {
+  "en": "Notes",
+  "es": "Notas",
+  "de": "Anmerkungen",
+  "fr": "Notes",
+  "pt-BR": "Notas",
+  "zh-Hans": "注释",
+  "ja": "注"
  },
  "Пробел — прослушать с пиками, ⏎ — пик по курсору.": {
   "en": "Space — listen with bleeps, ⏎ — bleep at playhead.",

@@ -38,6 +38,12 @@ enum ExternalTool {
         directories += ["/opt/homebrew/bin", "/usr/local/bin", "/usr/bin", "/bin"].map {
             URL(fileURLWithPath: $0)
         }
+        #if DEBUG
+        // Debug builds and tests use the tools kept in the repository (vtracer), which Release copies into the app.
+        let repository = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .deletingLastPathComponent()
+        directories.append(repository.appendingPathComponent("Vendor/vtracer"))
+        #endif
         return directories
     }()
 

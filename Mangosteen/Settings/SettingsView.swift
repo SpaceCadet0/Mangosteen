@@ -357,7 +357,7 @@ private struct AppearanceSettings: View {
         Form {
             Section {
                 WheelPreview(accentHex: settings.accentHex, opacity: settings.wheelOpacity, glass: settings.wheelGlass)
-                    .frame(width: WheelView.diameter, height: WheelView.diameter)
+                    .frame(width: WheelView.diameter * WheelPreview.scale, height: WheelView.diameter * WheelPreview.scale)
                     .frame(maxWidth: .infinity)
                     .accessibilityHidden(true)
             }
@@ -434,13 +434,21 @@ private struct WheelPreview: NSViewRepresentable {
     let opacity: Double
     let glass: Bool
 
+    /// The preview is a smaller copy of the real wheel: the whole wheel with its glass is drawn at this scale.
+    static let scale: CGFloat = 0.72
+    /// Few slices, so the sample reads at a glance.
+    static let slices = 7
+
     final class Container: NSView {
         let wheel = WheelView(frame: NSRect(x: 0, y: 0, width: WheelView.diameter, height: WheelView.diameter))
         var backdrop: WheelBackdrop?
 
-        /// SwiftUI sizes the view after it is made; keep the wheel and the glass centred in whatever it gets.
+        /// SwiftUI sizes the view after it is made. Its bounds are made larger than its frame by 1 / scale, so the
+        /// full-size wheel and glass inside are drawn smaller, then kept centred.
         override func layout() {
             super.layout()
+            let size = NSSize(width: frame.width / WheelPreview.scale, height: frame.height / WheelPreview.scale)
+            if bounds.size != size { setBoundsSize(size) }
             let side = WheelView.diameter
             wheel.frame = NSRect(x: bounds.midX - side / 2, y: bounds.midY - side / 2, width: side, height: side)
             backdrop?.frame = wheel.frame
@@ -452,7 +460,8 @@ private struct WheelPreview: NSViewRepresentable {
         view.addSubview(view.wheel)
         view.wheel.unregisterDraggedTypes()
         let sample = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("photo.jpg")
-        view.wheel.configure(kind: .convert, front: WheelItemProvider.items(for: .convert, urls: [sample]), fileCount: 1)
+        let items = Array(WheelItemProvider.items(for: .convert, urls: [sample]).prefix(WheelPreview.slices))
+        view.wheel.configure(kind: .convert, front: items, fileCount: 1)
         view.wheel.showHighlight(1)
         return view
     }

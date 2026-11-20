@@ -51,6 +51,7 @@
 "{name} — имя оригинала, {date} — дата, {time} — время, {format} — формат результата. Если имя занято, добавляется номер: «фото 2»." = "{name} es el nombre del original, {date} la fecha, {time} la hora, {format} el formato del resultado. Si el nombre ya existe, se añade un número: «foto 2».";
 "«%@» защищён паролем." = "«%@» está protegido con contraseña.";
 "«%@» не читается как JSON." = "«%@» no se puede leer como JSON.";
+"«%@» не читается как электронная книга." = "«%@» no se puede leer como libro electrónico.";
 "«%@» снято не в HDR — переводить нечего." = "«%@» no está en HDR, no hay nada que convertir.";
 "«В вектор» превращает логотип, рисунок или скан в SVG — чёрно-белый или до 16 цветов, с белым фоном или без него. В предпросмотре оригинал и результат рядом: колёсико приближает, перетаскивание двигает, чтобы сравнить детали." = "«A vector» convierte un logotipo, dibujo o escaneo en SVG: en blanco y negro o hasta 16 colores, con o sin fondo blanco. La vista previa muestra el original y el resultado lado a lado: la rueda amplía y arrastrar desplaza, para comparar los detalles.";
 "«Речь в текст» на колесе инструментов делает SRT, VTT или ASS из того, что говорят в видео и аудио. Речь распознаётся на этом Mac, ничего не отправляется в сеть." = "«Voz a texto» en la rueda de herramientas crea SRT, VTT o ASS a partir de lo que se dice en vídeos y audios. La voz se reconoce en este Mac; no se envía nada por la red.";
@@ -129,6 +130,7 @@
 "Высота кадра" = "Altura del fotograma";
 "Выцветание" = "Desvanecido";
 "Геопозиция" = "Ubicación";
+"Глава %lld" = "Capítulo %lld";
 "Главное фото" = "Foto principal";
 "Год" = "Año";
 "Голос звучит естественно при любой скорости." = "La voz suena natural a cualquier velocidad.";
@@ -307,6 +309,7 @@
 "Не удалось сохранить видео: %@" = "No se pudo guardar el vídeo: %@";
 "Не удалось сохранить файл в формате %@." = "No se pudo guardar el archivo en formato %@.";
 "Недавние результаты" = "Resultados recientes";
+"Неизвестный автор" = "Autor desconocido";
 "Неизвестный формат файла «%@»." = "Formato de archivo desconocido: «%@».";
 "Непрозрачность" = "Opacidad";
 "Несколько страниц PDF на листе и деление по диапазонам «1-3, 8, 12-»; видео без чёрных полос и HDR → SDR; метаданные видео, аудио и PDF; видео из Live Photo; миниатюры и «Открыть в» в недавних результатах." = "Varias páginas de PDF por hoja y división por intervalos como «1-3, 8, 12-»; vídeo sin franjas negras y HDR → SDR; metadatos de vídeo, audio y PDF; vídeo de Live Photos; miniaturas y «Abrir con» en los resultados recientes.";
@@ -401,6 +404,7 @@
 "Пресет" = "Preajuste";
 "Применить" = "Aplicar";
 "Пример" = "Ejemplo";
+"Примечания" = "Notas";
 "Пробел — прослушать с пиками, ⏎ — пик по курсору." = "Espacio: escuchar con pitidos; ⏎: pitido en el cursor.";
 "Проверить кадр" = "Comprobar fotograma";
 "Проверить обновления…" = "Buscar actualizaciones…";

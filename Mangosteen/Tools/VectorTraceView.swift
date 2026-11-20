@@ -22,8 +22,14 @@ struct VectorTraceView: View {
     @StateObject private var zoom = ZoomControl()
     @State private var shapes = 0
     @State private var message: String?
+    #if DEBUG
+    // Snapshots of the colour mode: MANGOSTEEN_TRACE_COLORS=6.
+    @State private var mode = ProcessInfo.processInfo.environment["MANGOSTEEN_TRACE_COLORS"] == nil ? Mode.blackAndWhite : .colors
+    @State private var colors = Int(ProcessInfo.processInfo.environment["MANGOSTEEN_TRACE_COLORS"] ?? "") ?? 6
+    #else
     @State private var mode = Mode.blackAndWhite
     @State private var colors = 6
+    #endif
     @State private var detail = 0.6
     @State private var smooth = true
     @State private var dropBackground = false

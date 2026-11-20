@@ -315,24 +315,34 @@ extension ImageConverter {
         ) else {
             throw ConversionError.encodeFailed(target)
         }
-        let colorSpace = CGColorSpace(name: CGColorSpace.sRGB)!
         for size in sizes {
-            guard let context = CGContext(
-                data: nil, width: size, height: size, bitsPerComponent: 8, bytesPerRow: 0, space: colorSpace,
-                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
-            ) else {
-                throw ConversionError.encodeFailed(target)
-            }
-            context.interpolationQuality = .high
-            let scale = CGFloat(size) / CGFloat(side)
-            let width = CGFloat(image.width) * scale
-            let height = CGFloat(image.height) * scale
-            context.draw(image, in: CGRect(x: (CGFloat(size) - width) / 2, y: (CGFloat(size) - height) / 2,
-                                           width: width, height: height))
-            guard let icon = context.makeImage() else { throw ConversionError.encodeFailed(target) }
-            CGImageDestinationAddImage(destination, icon, nil)
+            CGImageDestinationAddImage(destination, try squareIcon(image, size: size), nil)
         }
         guard CGImageDestinationFinalize(destination) else { throw ConversionError.encodeFailed(target) }
+    }
+
+    /// The picture centred on a `size`-pixel square, scaled to fit inside `1 - 2 × padding` of it, over
+    /// `background` (or transparency).
+    static func squareIcon(_ image: CGImage, size: Int, padding: CGFloat = 0, background: CGColor? = nil) throws -> CGImage {
+        guard let context = CGContext(
+            data: nil, width: size, height: size, bitsPerComponent: 8, bytesPerRow: 0,
+            space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        ) else {
+            throw ConversionError.encodeFailed(.png)
+        }
+        context.interpolationQuality = .high
+        if let background {
+            context.setFillColor(background)
+            context.fill(CGRect(x: 0, y: 0, width: size, height: size))
+        }
+        let room = CGFloat(size) * (1 - 2 * padding)
+        let scale = room / CGFloat(max(image.width, image.height))
+        let width = CGFloat(image.width) * scale
+        let height = CGFloat(image.height) * scale
+        context.draw(image, in: CGRect(x: (CGFloat(size) - width) / 2, y: (CGFloat(size) - height) / 2,
+                                       width: width, height: height))
+        guard let icon = context.makeImage() else { throw ConversionError.encodeFailed(.png) }
+        return icon
     }
 }
 
