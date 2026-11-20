@@ -71,6 +71,15 @@
   "zh-Hans": "%@（可视化）",
   "ja": "%@（ビジュアライザ）"
  },
+ "%@ (водяной знак)": {
+  "en": "%@ (watermark)",
+  "es": "%@ (marca de agua)",
+  "de": "%@ (Wasserzeichen)",
+  "fr": "%@ (filigrane)",
+  "pt-BR": "%@ (marca d’água)",
+  "zh-Hans": "%@（水印）",
+  "ja": "%@（透かし）"
+ },
  "%@ (изменено)": {
   "en": "%@ (edited)",
   "es": "%@ (editado)",
@@ -322,6 +331,15 @@
   "pt-BR": "%lld campos",
   "zh-Hans": "%lld 个字段",
   "ja": "%lld 個のフィールド"
+ },
+ "%lld с": {
+  "en": "%lld s",
+  "es": "%lld s",
+  "de": "%lld s",
+  "fr": "%lld s",
+  "pt-BR": "%lld s",
+  "zh-Hans": "%lld 秒",
+  "ja": "%lld 秒"
  },
  "%lld стр.": {
   "en": "%lld pages",
@@ -809,6 +827,15 @@
   "zh-Hans": "以度为单位输入坐标，例如 55.7558 和 37.6173",
   "ja": "座標を度で入力（例：55.7558 と 37.6173）"
  },
+ "Введите текст или выберите логотип": {
+  "en": "Enter text or choose a logo",
+  "es": "Escribe un texto o elige un logotipo",
+  "de": "Text eingeben oder Logo wählen",
+  "fr": "Saisissez un texte ou choisissez un logo",
+  "pt-BR": "Digite um texto ou escolha um logotipo",
+  "zh-Hans": "输入文字或选择标志",
+  "ja": "テキストを入力するかロゴを選択"
+ },
  "Вектор": {
   "en": "Vector",
   "es": "Vector",
@@ -943,6 +970,24 @@
   "pt-BR": "Esquerda",
   "zh-Hans": "左",
   "ja": "左"
+ },
+ "Водяной знак": {
+  "en": "Watermark",
+  "es": "Marca de agua",
+  "de": "Wasserzeichen",
+  "fr": "Filigrane",
+  "pt-BR": "Marca d’água",
+  "zh-Hans": "水印",
+  "ja": "透かし"
+ },
+ "Водяной знак пуст: введите текст или выберите логотип.": {
+  "en": "The watermark is empty: enter text or choose a logo.",
+  "es": "La marca de agua está vacía: escribe un texto o elige un logotipo.",
+  "de": "Das Wasserzeichen ist leer: Text eingeben oder Logo wählen.",
+  "fr": "Le filigrane est vide : saisissez un texte ou choisissez un logo.",
+  "pt-BR": "A marca d’água está vazia: digite um texto ou escolha um logotipo.",
+  "zh-Hans": "水印为空：请输入文字或选择标志。",
+  "ja": "透かしが空です。テキストを入力するかロゴを選択してください。"
  },
  "Волна": {
   "en": "Waveform",
@@ -1286,6 +1331,15 @@
   "zh-Hans": "转盘的两面",
   "ja": "ホイールの両面"
  },
+ "Движение": {
+  "en": "Motion",
+  "es": "Movimiento",
+  "de": "Bewegung",
+  "fr": "Mouvement",
+  "pt-BR": "Movimento",
+  "zh-Hans": "运动",
+  "ja": "動き"
+ },
  "Двойной клик по ползунку сбрасывает его, повторный — возвращает изменённое значение.": {
   "en": "Double-click a slider to reset it; double-click again to bring back your change.",
   "es": "Haz doble clic en un control para restablecerlo; otro doble clic recupera tu cambio.",
@@ -1385,6 +1439,15 @@
   "zh-Hans": "欢迎使用 Mangosteen",
   "ja": "Mangosteen へようこそ"
  },
+ "Дождь": {
+  "en": "Rain",
+  "es": "Lluvia",
+  "de": "Regen",
+  "fr": "Pluie",
+  "pt-BR": "Chuva",
+  "zh-Hans": "雨",
+  "ja": "雨"
+ },
  "Документов: %lld": {
   "en": "Documents: %lld",
   "es": "Documentos: %lld",
@@ -1474,6 +1537,15 @@
   "pt-BR": "Gênero",
   "zh-Hans": "风格",
   "ja": "ジャンル"
+ },
+ "Жирный": {
+  "en": "Bold",
+  "es": "Negrita",
+  "de": "Fett",
+  "fr": "Gras",
+  "pt-BR": "Negrito",
+  "zh-Hans": "粗体",
+  "ja": "太字"
  },
  "Задать координаты": {
   "en": "Set coordinates",
@@ -1609,6 +1681,15 @@
   "pt-BR": "Granulação",
   "zh-Hans": "颗粒",
   "ja": "粒子"
+ },
+ "Знак": {
+  "en": "Mark",
+  "es": "Marca",
+  "de": "Zeichen",
+  "fr": "Marque",
+  "pt-BR": "Marca",
+  "zh-Hans": "水印",
+  "ja": "透かし"
  },
  "Изменение размера": {
   "en": "Resizing",
@@ -2267,6 +2348,33 @@
   "zh-Hans": "正面",
   "ja": "表"
  },
+ "Логотип": {
+  "en": "Logo",
+  "es": "Logotipo",
+  "de": "Logo",
+  "fr": "Logo",
+  "pt-BR": "Logotipo",
+  "zh-Hans": "标志",
+  "ja": "ロゴ"
+ },
+ "Логотип и текст": {
+  "en": "Logo and text",
+  "es": "Logotipo y texto",
+  "de": "Logo und Text",
+  "fr": "Logo et texte",
+  "pt-BR": "Logotipo e texto",
+  "zh-Hans": "标志和文字",
+  "ja": "ロゴとテキスト"
+ },
+ "Логотип не выбран.": {
+  "en": "No logo chosen.",
+  "es": "No se ha elegido ningún logotipo.",
+  "de": "Kein Logo gewählt.",
+  "fr": "Aucun logo choisi.",
+  "pt-BR": "Nenhum logotipo escolhido.",
+  "zh-Hans": "未选择标志。",
+  "ja": "ロゴが選択されていません。"
+ },
  "Лупа": {
   "en": "Magnifier",
   "es": "Lupa",
@@ -2392,6 +2500,15 @@
   "pt-BR": "Modelo da câmera",
   "zh-Hans": "相机型号",
   "ja": "カメラの機種"
+ },
+ "Мозаика": {
+  "en": "Tiled",
+  "es": "Mosaico",
+  "de": "Kachelmuster",
+  "fr": "Mosaïque",
+  "pt-BR": "Mosaico",
+  "zh-Hans": "平铺",
+  "ja": "タイル"
  },
  "Моментальный": {
   "en": "Instant",
@@ -2689,6 +2806,24 @@
   "pt-BR": "Não foi possível abrir “%@”.",
   "zh-Hans": "无法打开“%@”。",
   "ja": "「%@」を開けませんでした。"
+ },
+ "Не удалось открыть логотип": {
+  "en": "Couldn’t open the logo",
+  "es": "No se pudo abrir el logotipo",
+  "de": "Logo konnte nicht geöffnet werden",
+  "fr": "Impossible d’ouvrir le logo",
+  "pt-BR": "Não foi possível abrir o logotipo",
+  "zh-Hans": "无法打开标志",
+  "ja": "ロゴを開けませんでした"
+ },
+ "Не удалось открыть логотип «%@».": {
+  "en": "Couldn’t open the logo “%@”.",
+  "es": "No se pudo abrir el logotipo «%@».",
+  "de": "Das Logo „%@“ konnte nicht geöffnet werden.",
+  "fr": "Impossible d’ouvrir le logo « %@ ».",
+  "pt-BR": "Não foi possível abrir o logotipo “%@”.",
+  "zh-Hans": "无法打开标志“%@”。",
+  "ja": "ロゴ「%@」を開けませんでした。"
  },
  "Не удалось построить кадр.": {
   "en": "Could not render the frame.",
@@ -3050,6 +3185,15 @@
   "zh-Hans": "椭圆",
   "ja": "楕円"
  },
+ "Один знак": {
+  "en": "Single",
+  "es": "Una marca",
+  "de": "Einzeln",
+  "fr": "Une seule marque",
+  "pt-BR": "Uma marca",
+  "zh-Hans": "单个",
+  "ja": "1つ"
+ },
  "Окно": {
   "en": "Window",
   "es": "Ventana",
@@ -3410,6 +3554,15 @@
   "zh-Hans": "按范围",
   "ja": "範囲で分割"
  },
+ "По кругу": {
+  "en": "Circle",
+  "es": "En círculo",
+  "de": "Im Kreis",
+  "fr": "En cercle",
+  "pt-BR": "Em círculo",
+  "zh-Hans": "绕圈",
+  "ja": "円"
+ },
  "По курсору": {
   "en": "At playhead",
   "es": "En el cursor",
@@ -3418,6 +3571,15 @@
   "pt-BR": "No cursor",
   "zh-Hans": "在播放头处",
   "ja": "再生ヘッドの位置"
+ },
+ "По спирали": {
+  "en": "Spiral",
+  "es": "En espiral",
+  "de": "Spirale",
+  "fr": "En spirale",
+  "pt-BR": "Em espiral",
+  "zh-Hans": "螺旋",
+  "ja": "らせん"
  },
  "Повернуть влево": {
   "en": "Rotate left",
@@ -3436,6 +3598,15 @@
   "pt-BR": "Girar à direita",
   "zh-Hans": "向右旋转",
   "ja": "右に回転"
+ },
+ "Поворот": {
+  "en": "Rotation",
+  "es": "Rotación",
+  "de": "Drehung",
+  "fr": "Rotation",
+  "pt-BR": "Rotação",
+  "zh-Hans": "旋转",
+  "ja": "回転"
  },
  "Повторить": {
   "en": "Redo",
@@ -3526,6 +3697,15 @@
   "pt-BR": "Prateleira Float, AirDrop, copiar, mover, caminho do arquivo, Terminal.",
   "zh-Hans": "Float 架、隔空投送、拷贝、移动、文件路径、终端。",
   "ja": "Float シェルフ、AirDrop、コピー、移動、ファイルパス、ターミナル。"
+ },
+ "Положение": {
+  "en": "Position",
+  "es": "Posición",
+  "de": "Position",
+  "fr": "Position",
+  "pt-BR": "Posição",
+  "zh-Hans": "位置",
+  "ja": "位置"
  },
  "Поля": {
   "en": "Fields",
@@ -3717,6 +3897,15 @@
   "ja": "カメラのメーカー"
  },
  "Промежутки": {
+  "en": "Spacing",
+  "es": "Separación",
+  "de": "Abstand",
+  "fr": "Espacement",
+  "pt-BR": "Espaçamento",
+  "zh-Hans": "间距",
+  "ja": "間隔"
+ },
+ "Промежуток": {
   "en": "Spacing",
   "es": "Separación",
   "de": "Abstand",
@@ -3950,6 +4139,15 @@
   "zh-Hans": "文本识别",
   "ja": "テキスト認識"
  },
+ "Расположение": {
+  "en": "Layout",
+  "es": "Disposición",
+  "de": "Anordnung",
+  "fr": "Disposition",
+  "pt-BR": "Disposição",
+  "zh-Hans": "布局",
+  "ja": "配置"
+ },
  "Редактирование": {
   "en": "Editing",
   "es": "Editando",
@@ -4175,6 +4373,15 @@
   "zh-Hans": "现在",
   "ja": "今"
  },
+ "Секунды на один цикл: пересечь кадр, упасть сверху вниз или сделать круг": {
+  "en": "Seconds per cycle: crossing the frame, falling from top to bottom or going round once",
+  "es": "Segundos por ciclo: cruzar el fotograma, caer de arriba abajo o dar una vuelta",
+  "de": "Sekunden pro Zyklus: das Bild durchqueren, von oben nach unten fallen oder eine Runde drehen",
+  "fr": "Secondes par cycle : traverser l’image, tomber de haut en bas ou faire un tour",
+  "pt-BR": "Segundos por ciclo: atravessar o quadro, cair de cima para baixo ou dar uma volta",
+  "zh-Hans": "每个周期的秒数：横穿画面、从上落到下或转一圈",
+  "ja": "1サイクルの秒数：画面を横切る、上から下へ落ちる、または1周する"
+ },
  "Сетка": {
   "en": "Grid",
   "es": "Cuadrícula",
@@ -4235,6 +4442,15 @@
   "de": "System",
   "fr": "Système",
   "pt-BR": "Sistema",
+  "zh-Hans": "系统",
+  "ja": "システム"
+ },
+ "Системный": {
+  "en": "System",
+  "es": "Del sistema",
+  "de": "System",
+  "fr": "Système",
+  "pt-BR": "Do sistema",
   "zh-Hans": "系统",
   "ja": "システム"
  },
@@ -4850,6 +5066,15 @@
   "zh-Hans": "投影",
   "ja": "影"
  },
+ "Тень помогает читать знак и на светлом, и на тёмном": {
+  "en": "A shadow keeps the mark readable on light and dark",
+  "es": "La sombra mantiene la marca legible sobre claro y oscuro",
+  "de": "Ein Schatten hält das Zeichen auf hell und dunkel lesbar",
+  "fr": "L’ombre garde la marque lisible sur fond clair comme foncé",
+  "pt-BR": "A sombra mantém a marca legível no claro e no escuro",
+  "zh-Hans": "阴影让水印在浅色和深色背景上都清晰可读",
+  "ja": "影があると明るい所でも暗い所でも読みやすくなります"
+ },
  "Терминал": {
   "en": "Terminal",
   "es": "Terminal",
@@ -4876,6 +5101,15 @@
   "pt-BR": "Grosso",
   "zh-Hans": "粗",
   "ja": "太い"
+ },
+ "Только для видео: на фото знак стоит на месте": {
+  "en": "Video only: on photos the mark stays still",
+  "es": "Solo para vídeo: en las fotos la marca no se mueve",
+  "de": "Nur für Videos: auf Fotos bleibt das Zeichen stehen",
+  "fr": "Vidéo uniquement : sur les photos, la marque reste fixe",
+  "pt-BR": "Só para vídeo: nas fotos a marca fica parada",
+  "zh-Hans": "仅限视频：照片上水印保持不动",
+  "ja": "動画のみ：写真では透かしは動きません"
  },
  "Только левый": {
   "en": "Left only",
@@ -5336,6 +5570,15 @@
   "zh-Hans": "目标",
   "ja": "目標"
  },
+ "Цикл": {
+  "en": "Cycle",
+  "es": "Ciclo",
+  "de": "Zyklus",
+  "fr": "Cycle",
+  "pt-BR": "Ciclo",
+  "zh-Hans": "周期",
+  "ja": "周期"
+ },
  "Часть %lld": {
   "en": "Part %lld",
   "es": "Parte %lld",
@@ -5434,6 +5677,15 @@
   "pt-BR": "Latitude (−90…90)",
   "zh-Hans": "纬度（−90…90）",
   "ja": "緯度（−90…90）"
+ },
+ "Шрифт": {
+  "en": "Font",
+  "es": "Fuente",
+  "de": "Schrift",
+  "fr": "Police",
+  "pt-BR": "Fonte",
+  "zh-Hans": "字体",
+  "ja": "フォント"
  },
  "Шумоподавление": {
   "en": "Noise reduction",

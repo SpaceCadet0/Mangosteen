@@ -2,7 +2,7 @@ import CoreImage
 import Foundation
 
 /// An sRGB colour that can be stored in settings and compared.
-struct RGBAColor: Equatable {
+struct RGBAColor: Equatable, Codable {
     var red: Double
     var green: Double
     var blue: Double

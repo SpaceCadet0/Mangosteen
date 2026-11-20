@@ -7,6 +7,7 @@
 "%@ (без полос)" = "%@ (sin franjas)";
 "%@ (без фона)" = "%@ (sin fondo)";
 "%@ (визуализация)" = "%@ (visualización)";
+"%@ (водяной знак)" = "%@ (marca de agua)";
 "%@ (изменено)" = "%@ (editado)";
 "%@ (кадрирование)" = "%@ (encuadrado)";
 "%@ (кадры)" = "%@ (fotogramas)";
@@ -35,6 +36,7 @@
 "%lld по высоте" = "%lld en alto";
 "%lld по ширине" = "%lld a lo ancho";
 "%lld полей" = "%lld campos";
+"%lld с" = "%lld s";
 "%lld стр." = "%lld págs.";
 "(%@). Выберите другой формат или меньший размер." = "(%@). Elige otro formato o un tamaño menor.";
 "1000 Гц" = "1000 Hz";
@@ -89,6 +91,7 @@
 "В вектор" = "A vector";
 "В выбранную папку" = "En una carpeta elegida";
 "Введите координаты в градусах, например 55.7558 и 37.6173" = "Introduce las coordenadas en grados, p. ej. 55.7558 y 37.6173";
+"Введите текст или выберите логотип" = "Escribe un texto o elige un logotipo";
 "Вектор" = "Vector";
 "Векторизация" = "Vectorización";
 "Вернуть как было" = "Restablecer";
@@ -104,6 +107,8 @@
 "Визуализация" = "Visualización";
 "Виньетка" = "Viñeta";
 "Влево" = "Izquierda";
+"Водяной знак" = "Marca de agua";
+"Водяной знак пуст: введите текст или выберите логотип." = "La marca de agua está vacía: escribe un texto o elige un logotipo.";
 "Волна" = "Onda";
 "Воспроизведение (пробел)" = "Reproducir (espacio)";
 "Вписать" = "Ajustar";
@@ -142,6 +147,7 @@
 "Дата" = "Fecha";
 "Дата съёмки" = "Fecha de captura";
 "Две стороны колеса" = "Las dos caras de la rueda";
+"Движение" = "Movimiento";
 "Двойной клик по ползунку сбрасывает его, повторный — возвращает изменённое значение." = "Haz doble clic en un control para restablecerlo; otro doble clic recupera tu cambio.";
 "Действия" = "Acciones";
 "Детали" = "Detalle";
@@ -153,6 +159,7 @@
 "Для любых файлов" = "Para cualquier archivo";
 "Добавить кадр" = "Añadir fotograma";
 "Добро пожаловать в Mangosteen" = "Bienvenido a Mangosteen";
+"Дождь" = "Lluvia";
 "Документов: %lld" = "Documentos: %lld";
 "Документы" = "Documentos";
 "Долгота (−180…180)" = "Longitud (−180…180)";
@@ -163,6 +170,7 @@
 "Если в папку нельзя записывать, например это образ диска, результат сохраняется в «Загрузки». Оригинал никогда не меняется." = "Si no se puede escribir en la carpeta, por ejemplo una imagen de disco, el resultado se guarda en Descargas. El original nunca cambia.";
 "Если у колеса есть обратная сторона, в его центре видно «↻ ещё N». Чтобы перевернуть колесо, прокрутите над ним колёсико мыши или нажмите Tab, пока держите файл; без файла можно щёлкнуть по центру. Сторона дольки общая для всех файлов: например, PNG стоит одинаково для фото и для PDF. На лицевой стороне помещается до 10 долек, остальные уходят назад." = "Si una rueda tiene reverso, en su centro se ve «↻ N más». Para darle la vuelta, desplaza la rueda del ratón sobre ella o pulsa Tab mientras sostienes el archivo; sin archivo, haz clic en el centro. La cara de cada sector vale para todos los archivos: PNG, por ejemplo, está en la misma cara para fotos y para PDF. En el anverso caben hasta 10 sectores; el resto pasa al reverso.";
 "Жанр" = "Género";
+"Жирный" = "Negrita";
 "Задать координаты" = "Definir coordenadas";
 "Задач: %lld" = "Tareas: %lld";
 "Закрыть" = "Cerrar";
@@ -178,6 +186,7 @@
 "Здесь уже есть пик — он выделен." = "Aquí ya hay un pitido; está seleccionado.";
 "Зелёный" = "Verde";
 "Зерно" = "Grano";
+"Знак" = "Marca";
 "Изменение размера" = "Cambiando tamaño";
 "Изменения применятся ко всем %@. Справа показаны данные первого." = "Los cambios se aplican a los %@. A la derecha se muestran los datos del primero.";
 "Изменить дату" = "Cambiar fecha";
@@ -251,6 +260,9 @@
 "Лица на этом кадре не найдены." = "No se encontraron caras en este fotograma.";
 "Лица не найдены" = "No se encontraron caras";
 "Лицевая" = "Anverso";
+"Логотип" = "Logotipo";
+"Логотип и текст" = "Logotipo y texto";
+"Логотип не выбран." = "No se ha elegido ningún logotipo.";
 "Лупа" = "Lupa";
 "Лучше всего для логотипов, иконок, рисунков и сканов текста. Фото превращается в плакат из цветных пятен." = "Ideal para logotipos, iconos, dibujos y textos escaneados. Una foto se convierte en un póster de manchas de color.";
 "Лучшее качество при умеренной экономии" = "La mejor calidad con un ahorro moderado";
@@ -265,6 +277,7 @@
 "Метаданных нет" = "Sin metadatos";
 "Минимальный размер" = "Tamaño mínimo";
 "Модель камеры" = "Modelo de cámara";
+"Мозаика" = "Mosaico";
 "Моментальный" = "Instantánea";
 "Моно" = "Mono";
 "На «%@» не найден объект, от которого можно отделить фон." = "No se encontró en «%@» un objeto que separar del fondo.";
@@ -298,6 +311,8 @@
 "Не понял диапазоны: нужны номера по возрастанию, например 1-3, 8, 12-" = "No se entienden los intervalos: usa números de página en orden creciente, por ejemplo 1-3, 8, 12-";
 "Не удалось открыть PDF" = "No se pudo abrir el PDF";
 "Не удалось открыть «%@»." = "No se pudo abrir «%@».";
+"Не удалось открыть логотип" = "No se pudo abrir el logotipo";
+"Не удалось открыть логотип «%@»." = "No se pudo abrir el logotipo «%@».";
 "Не удалось построить кадр." = "No se pudo generar el fotograma.";
 "Не удалось проверить обновления" = "No se pudieron buscar actualizaciones";
 "Не удалось прочитать «%@»." = "No se pudo leer «%@».";
@@ -338,6 +353,7 @@
 "Объединено" = "Combinado";
 "Объединить" = "Combinar";
 "Овал" = "Óvalo";
+"Один знак" = "Una marca";
 "Окно" = "Ventana";
 "Описание" = "Descripción";
 "Оранжевый" = "Naranja";
@@ -378,9 +394,12 @@
 "Плавные кривые" = "Curvas suaves";
 "По %lld стр." = "Cada %lld págs.";
 "По диапазонам" = "Por intervalos";
+"По кругу" = "En círculo";
 "По курсору" = "En el cursor";
+"По спирали" = "En espiral";
 "Повернуть влево" = "Girar a la izquierda";
 "Повернуть вправо" = "Girar a la derecha";
+"Поворот" = "Rotación";
 "Повторить" = "Rehacer";
 "Подкаст −16" = "Pódcast −16";
 "Подсветка дольки, строк меню и кнопок в окнах. Текст на нём становится белым или чёрным — каким лучше видно. Уже открытые окна примут цвет после повторного открытия." = "Se usa en el sector resaltado, las filas del menú y los botones de las ventanas. El texto sobre él se vuelve blanco o negro, según se lea mejor. Las ventanas ya abiertas toman el color al volver a abrirlas.";
@@ -391,6 +410,7 @@
 "Показать или скрыть Float" = "Mostrar u ocultar Float";
 "Показывать результат в Finder" = "Mostrar el resultado en el Finder";
 "Полка Float, AirDrop, копирование, перемещение, путь к файлу, терминал." = "Estante Float, AirDrop, copiar, mover, ruta del archivo, Terminal.";
+"Положение" = "Posición";
 "Поля" = "Campos";
 "Поменять каналы местами" = "Intercambiar canales";
 "Пометки" = "Anotar";
@@ -413,6 +433,7 @@
 "Прозрачный" = "Transparente";
 "Производитель камеры" = "Fabricante de la cámara";
 "Промежутки" = "Separación";
+"Промежуток" = "Separación";
 "Пропорции" = "Proporción";
 "Процесс" = "Proceso";
 "Прямоугольник" = "Rectángulo";
@@ -438,6 +459,7 @@
 "Распаковка" = "Descomprimiendo";
 "Распознавание речи на этом Mac не поддерживает язык «%@». Скачайте его в «Системные настройки → Клавиатура → Диктовка»." = "El reconocimiento de voz de este Mac no admite «%@». Descárgalo en Ajustes del Sistema → Teclado → Dictado.";
 "Распознавание текста" = "Reconocimiento de texto";
+"Расположение" = "Disposición";
 "Редактирование" = "Editando";
 "Редактор" = "Editor";
 "Редактор фото" = "Editor de fotos";
@@ -463,6 +485,7 @@
 "Своя длинная сторона" = "Lado largo personalizado";
 "Своё…" = "Personalizado…";
 "Сейчас" = "Ahora";
+"Секунды на один цикл: пересечь кадр, упасть сверху вниз или сделать круг" = "Segundos por ciclo: cruzar el fotograma, caer de arriba abajo o dar una vuelta";
 "Сетка" = "Cuadrícula";
 "Сжатие" = "Compresión";
 "Сжатие, обрезка и размер в пикселях, редактор фото, пометки, скрытие, коллаж, а для видео и аудио — обрезка, скорость, громкость и другое." = "Comprimir, recortar y cambiar el tamaño en píxeles, editor de fotos, anotar, ocultar, collage; para vídeo y audio: recortar, velocidad, volumen y más.";
@@ -470,6 +493,7 @@
 "Сжать" = "Comprimir";
 "Синий" = "Azul";
 "Система" = "Sistema";
+"Системный" = "Del sistema";
 "Скачать" = "Descargar";
 "Склеить" = "Unir";
 "Склейка видео" = "Unir vídeos";
@@ -538,9 +562,11 @@
 "Температура" = "Temperatura";
 "Тени" = "Sombras";
 "Тень" = "Sombra";
+"Тень помогает читать знак и на светлом, и на тёмном" = "La sombra mantiene la marca legible sobre claro y oscuro";
 "Терминал" = "Terminal";
 "То, что под колесом, размывается; чем ниже непрозрачность, тем больше его видно." = "Lo que hay bajo la rueda se desenfoca; cuanto menor es la opacidad, más se ve.";
 "Толстая" = "Gruesa";
+"Только для видео: на фото знак стоит на месте" = "Solo para vídeo: en las fotos la marca no se mueve";
 "Только левый" = "Solo izquierdo";
 "Только правый" = "Solo derecho";
 "Только чёрное, без белой бумаги под ним" = "Solo el negro, sin el papel blanco debajo";
@@ -592,6 +618,7 @@
 "Цвета" = "Colores";
 "Цветов: %lld" = "Colores: %lld";
 "Цель" = "Objetivo";
+"Цикл" = "Ciclo";
 "Часть %lld" = "Parte %lld";
 "Чтение DDS, DICOM, CAB и DMG; запись ICO, ICNS, PSD, TGA, EXR, 7Z и ISO. Интерфейс теперь ещё и на немецком, французском, португальском, китайском и японском." = "Lectura de DDS, DICOM, CAB y DMG; escritura de ICO, ICNS, PSD, TGA, EXR, 7Z e ISO. La interfaz ahora también está en alemán, francés, portugués, chino y japonés.";
 "Что нового" = "Novedades";
@@ -603,6 +630,7 @@
 "Шаблон" = "Plantilla";
 "Ширина" = "Ancho";
 "Широта (−90…90)" = "Latitud (−90…90)";
+"Шрифт" = "Fuente";
 "Шумоподавление" = "Reducción de ruido";
 "Экспозиция" = "Exposición";
 "Этот формат можно просматривать только по кадрам" = "Este formato solo puede verse fotograma a fotograma";

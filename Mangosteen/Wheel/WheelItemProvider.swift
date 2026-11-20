@@ -155,6 +155,9 @@ enum WheelItemProvider {
                 ToolWindow.present(title: String(localized: "Скрыть лица и текст"), files: urls) { RedactView(urls: urls, close: $0) }
             })
         }
+        if formats.contains(where: isWatermarkable) {
+            items.append(watermarkItem)
+        }
         if formats.contains(.pdf) {
             // With media in the selection there is a "Split" for video too; say which one this is.
             let splitTitle = formats.contains(where: { $0.category.isMedia }) ? String(localized: "Разделить PDF") : String(localized: "Разделить")
@@ -228,6 +231,16 @@ enum WheelItemProvider {
         return items
     }
 
+    private static func isWatermarkable(_ format: FileFormat) -> Bool {
+        format.category == .image || format.category == .video
+    }
+
+    private static var watermarkItem: WheelItem {
+        WheelItem(id: "tool.watermark", title: String(localized: "Водяной знак"), symbolName: "c.circle") { urls in
+            ToolWindow.present(title: String(localized: "Водяной знак"), files: urls) { WatermarkView(urls: urls, close: $0) }
+        }
+    }
+
     private static func isCompressible(_ url: URL) -> Bool {
         guard let format = FileFormat.detect(url) else { return false }
         return format.category.isMedia || (format.category == .image && format != .svg) || format == .pdf
@@ -262,6 +275,10 @@ enum WheelItemProvider {
                     try TextRecognizer.recognizeFile($0, progress: $1, cancellation: $2)
                 }
             })
+        }
+        // Photos and videos together take one watermark.
+        if formats.count == urls.count, formats.allSatisfy(isWatermarkable) {
+            items.append(watermarkItem)
         }
         items.append(WheelItem(id: "tool.archiveAll", title: String(localized: "В архив"), symbolName: "archivebox") { urls in
             ConversionService.shared.runBatch(String(localized: "Архивация"), inputs: urls) { [try ArchiveConverter.archiveSelection($0)] }
