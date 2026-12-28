@@ -189,6 +189,137 @@ final class FileTagsTests: XCTestCase {
         XCTAssertEqual(try MediaTools.frame(output, at: 0.5).width, 160)
     }
 
+    /// What ffprobe shows, by the full names of the keys.
+    private func probedTags(_ url: URL) throws -> [String: String] {
+        let output = try ExternalTool.run("ffprobe", ["-v", "error", "-show_entries", "format_tags", "-of", "json", url.path])
+        let json = try JSONSerialization.jsonObject(with: Data(output.utf8)) as? [String: Any]
+        return (json?["format"] as? [String: Any])?["tags"] as? [String: String] ?? [:]
+    }
+
+    private func streamHashes(_ url: URL) throws -> String {
+        try ExternalTool.run("ffmpeg", ["-v", "error", "-i", url.path, "-map", "0", "-c", "copy", "-f", "streamhash", "-"])
+    }
+
+    private func value(_ identifier: String, in items: [AVMetadataItem]) -> String? {
+        items.first { $0.identifier?.rawValue == identifier }?.value as? String
+    }
+
+    private func assertNoNamelessTags(_ items: [AVMetadataItem], line: UInt = #line) {
+        let nameless = items.compactMap { $0.identifier?.rawValue }.filter { $0.hasPrefix("itsk/%00") }
+        XCTAssertEqual(nameless, [], line: line)
+    }
+
+    /// ffmpeg with "use_metadata_tags" (and Mangosteen before 0.10.8) keeps the list with keys in the user data, where
+    /// AVFoundation does not see the names of the keys.
+    func testAMOVWithItsTagsInTheUserDataKeepsThem() throws {
+        let apple = "com.apple.quicktime."
+        for (name, flags) in [("last.mov", "use_metadata_tags"), ("first.mov", "use_metadata_tags+faststart")] {
+            let clip = try media(name, [
+                "-f", "lavfi", "-i", "testsrc=size=160x120:duration=1", "-f", "lavfi", "-i", "sine=duration=1",
+                "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-movflags", flags,
+                "-metadata", apple + "title=OldUserDataTitle", "-metadata", apple + "location.ISO6709=+55.75+037.61/",
+                "-metadata", apple + "comment=Note", "-metadata", apple + "artist=OldUserDataArtist",
+            ])
+            let output = try FileTags.write(clip, changes: [.title: "Новое", .artist: ""], removeAll: false)
+
+            let items = try systemMetadata(output)
+            XCTAssertEqual(value("mdta/\(apple)title", in: items), "Новое", name)
+            XCTAssertEqual(value("mdta/\(apple)location.ISO6709", in: items), "+55.75+037.61/", name)
+            XCTAssertEqual(value("mdta/\(apple)comment", in: items), "Note", name)
+            XCTAssertNil(value(.commonKeyArtist, in: items), name)
+            assertNoNamelessTags(items)
+
+            let tags = try probedTags(output)
+            XCTAssertEqual(tags[apple + "title"], "Новое", name)
+            XCTAssertEqual(tags[apple + "location.ISO6709"], "+55.75+037.61/", name)
+            XCTAssertEqual(tags[apple + "comment"], "Note", name)
+            XCTAssertNil(tags[apple + "artist"], name)
+
+            let bytes = try Data(contentsOf: output)
+            XCTAssertNil(bytes.range(of: Data("OldUserDataTitle".utf8)), name)
+            XCTAssertNil(bytes.range(of: Data("OldUserDataArtist".utf8)), name)
+            XCTAssertEqual(try streamHashes(output), try streamHashes(clip), "nothing is re-encoded: \(name)")
+            assertTheSystemPlays(output)
+            XCTAssertEqual(try FileTags.read(clip)[.title], "OldUserDataTitle", "the original is not changed")
+        }
+    }
+
+    /// The old version wrote the new value under a short key ("title") next to the one the iPhone had written.
+    func testAPhoneClipEditedByTheOldVersion() throws {
+        let apple = "com.apple.quicktime."
+        let old = folder.appendingPathComponent("old.mov")
+        try ExternalTool.run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", phoneClip().path, "-map", "0", "-c", "copy",
+                                        "-map_metadata", "0", "-movflags", "use_metadata_tags",
+                                        "-metadata", "title=OldShortTitle", "-metadata", "comment=OldShortComment",
+                                        "-metadata", "artist=Someone", "-metadata", "title-eng=OldEnglishTitle", old.path])
+        XCTAssertNotNil(try probedTags(old)["title"])
+
+        let output = try FileTags.write(old, changes: [.title: "Море", .comment: ""], removeAll: false)
+        func check(_ url: URL, title: String, line: UInt = #line) throws {
+            let items = try systemMetadata(url)
+            XCTAssertEqual(value("mdta/\(apple)title", in: items), title, line: line)
+            XCTAssertEqual(value(.commonKeyLocation, in: items), "+55.7+037.6/", line: line)
+            XCTAssertEqual(value(.commonKeyMake, in: items), "Apple", line: line)
+            XCTAssertEqual(value(.commonKeyCreationDate, in: items), "2024-01-02T03:04:05+0300", line: line)
+            XCTAssertEqual(value("mdta/artist", in: items), "Someone", "untouched fields keep their own key", line: line)
+            assertNoNamelessTags(items, line: line)
+            let probed = try probedTags(url)
+            XCTAssertEqual(probed[apple + "title"], title, line: line)
+            XCTAssertEqual(probed[apple + "location.ISO6709"], "+55.7+037.6/", line: line)
+            XCTAssertEqual(probed[apple + "make"], "Apple", line: line)
+            let tags = try FileTags.read(url)
+            XCTAssertEqual(tags[.title], title, line: line)
+            XCTAssertEqual(tags[.artist], "Someone", line: line)
+            XCTAssertNil(tags[.comment], line: line)
+            let bytes = try Data(contentsOf: url)
+            for text in ["OldPhoneTitle", "OldPhoneComment", "OldShortTitle", "OldShortComment", "OldEnglishTitle"] {
+                XCTAssertNil(bytes.range(of: Data(text.utf8)), text, line: line)
+            }
+            XCTAssertEqual(try streamHashes(url), try streamHashes(old), line: line)
+        }
+        try check(output, title: "Море")
+        let again = try FileTags.write(output, changes: [.title: "Горы"], removeAll: false)
+        try check(again, title: "Горы")
+        XCTAssertNil(try Data(contentsOf: again).range(of: Data("Море".utf8)))
+
+        let undated = try FileTags.write(old, changes: [.date: ""], removeAll: false)
+        XCTAssertNil(value(.commonKeyCreationDate, in: try systemMetadata(undated)))
+        XCTAssertNil(try Data(contentsOf: undated).range(of: Data("2024-01-02T".utf8)))
+    }
+
+    /// Two lists at once: the one in its proper place wins, the other adds what is missing there.
+    func testAMOVWithTwoListsOfTags() throws {
+        func number(_ value: Int) -> Data { withUnsafeBytes(of: UInt32(value).bigEndian) { Data($0) } }
+        func atom(_ type: String, _ content: Data) -> Data { number(content.count + 8) + Data(type.utf8) + content }
+        func list(_ tags: [(String, String)]) -> Data {
+            var keys = number(0) + number(tags.count), values = Data()
+            for (index, (key, value)) in tags.enumerated() {
+                keys += atom("mdta", Data("com.apple.quicktime.\(key)".utf8))
+                let data = atom("data", number(1) + number(0) + Data(value.utf8))
+                values += number(data.count + 8) + number(index + 1) + data
+            }
+            return atom("hdlr", Data(count: 8) + Data("mdta".utf8) + Data(count: 13)) + atom("keys", keys) + atom("ilst", values)
+        }
+        let plain = try media("plain.mov", ["-f", "lavfi", "-i", "testsrc=size=160x120:duration=1", "-c:v", "libx264",
+                                            "-pix_fmt", "yuv420p", "-map_metadata", "-1"])
+        var file = try Data(contentsOf: plain)
+        // The header is the last atom, so it can grow.
+        let start = try XCTUnwrap(file.range(of: Data("moov".utf8), options: .backwards)).lowerBound - 4
+        let header = Data(file[(start + 8)...])
+        file.removeSubrange(start...)
+        let stray = atom("udta", atom("meta", number(0) + list([("make", "StrayMake"), ("model", "StrayModel")])) + number(0))
+        file += atom("moov", header + atom("meta", list([("make", "Apple"), ("title", "OldTitle")])) + stray)
+        let clip = folder.appendingPathComponent("two.mov")
+        try file.write(to: clip)
+
+        let items = try systemMetadata(FileTags.write(clip, changes: [.title: "Новое"], removeAll: false))
+        XCTAssertEqual(value(.commonKeyTitle, in: items), "Новое")
+        XCTAssertEqual(value(.commonKeyMake, in: items), "Apple")
+        XCTAssertEqual(value(.commonKeyModel, in: items), "StrayModel")
+        XCTAssertEqual(items.filter { $0.commonKey == .commonKeyMake }.count, 1)
+        assertNoNamelessTags(items)
+    }
+
     func testPDFProperties() throws {
         let url = folder.appendingPathComponent("doc.pdf")
         var box = CGRect(x: 0, y: 0, width: 200, height: 200)
