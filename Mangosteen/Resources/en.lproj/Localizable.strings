@@ -42,6 +42,7 @@
 "1000 Гц" = "1000 Hz";
 "1500 Гц" = "1500 Hz";
 "800 Гц" = "800 Hz";
+"EPUB и FB2 превращаются друг в друга, в PDF, Word, текст и Markdown, а документ — в книгу. Между EPUB и FB2 сохраняются главы и картинки." = "EPUB and FB2 convert into each other and into PDF, Word, text and Markdown, and a document becomes a book. Chapters and pictures are kept between EPUB and FB2.";
 "HEVC (H.265) — меньше файл, сжатие дольше" = "HEVC (H.265) — smaller file, slower to compress";
 "Live → видео" = "Live → video";
 "Mangosteen %@ — самая новая версия." = "Mangosteen %@ is the latest version.";
@@ -50,13 +51,13 @@
 "PDF защищён паролем" = "The PDF is password protected";
 "PNG, TIFF и другие форматы без потерь будут сохранены как %@." = "PNG, TIFF and other lossless formats will be saved as %@.";
 "WAV, FLAC и AIFF сохраняются в M4A (AAC), остальные — в своём формате." = "WAV, FLAC and AIFF are saved as M4A (AAC); other formats stay as they are.";
+"macOS снова видит теги MP4 и M4A после правки, а ролики с iPhone сохраняют место и дату съёмки. «Скрыть» на видео закрывает область целиком и убирает геометку. Распаковка DMG больше не копирует папку «Программы»." = "macOS sees the tags of MP4 and M4A again after editing, and iPhone clips keep their place and date. Redacting a video covers the whole area and removes the location. Unpacking a DMG no longer copies the Applications folder.";
 "{name} — имя оригинала, {date} — дата, {time} — время, {format} — формат результата. Если имя занято, добавляется номер: «фото 2»." = "{name} is the original's name, {date} the date, {time} the time, {format} the result's format. If the name is taken, a number is added: “photo 2”.";
 "«%@» защищён паролем." = "“%@” is password protected.";
 "«%@» не читается как JSON." = "“%@” cannot be read as JSON.";
 "«%@» не читается как электронная книга." = "“%@” cannot be read as an e-book.";
 "«%@» снято не в HDR — переводить нечего." = "“%@” is not HDR, so there is nothing to convert.";
-"«В вектор» превращает логотип, рисунок или скан в SVG — чёрно-белый или до 16 цветов, с белым фоном или без него. В предпросмотре оригинал и результат рядом: колёсико приближает, перетаскивание двигает, чтобы сравнить детали." = "“To vector” turns a logo, drawing or scan into SVG — black and white or up to 16 colours, with or without a white background. The preview shows the original and the result side by side: the scroll wheel zooms and dragging moves, to compare the details.";
-"«Речь в текст» на колесе инструментов делает SRT, VTT или ASS из того, что говорят в видео и аудио. Речь распознаётся на этом Mac, ничего не отправляется в сеть." = "“Speech to text” on the Tools wheel makes SRT, VTT or ASS from what is said in video and audio. Speech is recognised on this Mac; nothing is sent over the network.";
+"«В вектор» теперь точнее обводит цветные логотипы и рисунки и лучше сохраняет их цвета в SVG." = "“To vector” now traces colour logos and drawings more precisely and keeps their colours better in the SVG.";
 "Авто" = "Auto";
 "Автозапуск" = "Launch at login";
 "Автор" = "Author";
@@ -90,6 +91,7 @@
 "В архив" = "Archive";
 "В вектор" = "To vector";
 "В выбранную папку" = "To a chosen folder";
+"Важные исправления" = "Important fixes";
 "Введите координаты в градусах, например 55.7558 и 37.6173" = "Enter coordinates in degrees, e.g. 55.7558 and 37.6173";
 "Введите текст или выберите логотип" = "Enter text or choose a logo";
 "Вектор" = "Vector";
@@ -187,6 +189,7 @@
 "Зелёный" = "Green";
 "Зерно" = "Grain";
 "Знак" = "Mark";
+"Значки для сайта" = "Website icons";
 "Изменение размера" = "Resizing";
 "Изменения применятся ко всем %@. Справа показаны данные первого." = "Changes apply to all %@. The first one is shown on the right.";
 "Изменить дату" = "Change date";
@@ -220,7 +223,6 @@
 "Каналы" = "Channels";
 "Карандаш" = "Pen";
 "Картинка" = "Picture";
-"Картинка в вектор" = "Picture to vector";
 "Картинка из браузера" = "Picture from browser";
 "Картинки" = "Pictures";
 "Качество" = "Quality";
@@ -253,7 +255,6 @@
 "Куда переместить: %@" = "Move %@ to:";
 "Куда сохранить результат?" = "Where should the result be saved?";
 "Куда сохранять" = "Where to save";
-"Куда сохранять и как называть" = "Where to save and what to call it";
 "Л" = "L";
 "Левый канал" = "Left channel";
 "Линия" = "Line";
@@ -272,7 +273,6 @@
 "Маркер" = "Highlighter";
 "Масштаб" = "Zoom";
 "Масштаб: щипок, ⌘ или ⌥ + колёсико; прокрутка — сдвиг" = "Zoom: pinch, ⌘ or ⌥ + scroll wheel; scroll to move";
-"Мелкие инструменты" = "Small tools";
 "Метаданные" = "Metadata";
 "Метаданных нет" = "No metadata";
 "Минимальный размер" = "Smallest size";
@@ -327,15 +327,12 @@
 "Неизвестный автор" = "Unknown author";
 "Неизвестный формат файла «%@»." = "Unknown file format: “%@”.";
 "Непрозрачность" = "Opacity";
-"Несколько страниц PDF на листе и деление по диапазонам «1-3, 8, 12-»; видео без чёрных полос и HDR → SDR; метаданные видео, аудио и PDF; видео из Live Photo; миниатюры и «Открыть в» в недавних результатах." = "Several PDF pages per sheet and splitting by ranges like “1-3, 8, 12-”; video without black bars and HDR → SDR; metadata for video, audio and PDF; video from Live Photos; thumbnails and “Open With” in recent results.";
 "Нет" = "None";
 "Нет вариантов" = "No options";
 "Нет видео" = "No video";
 "Нет изображений" = "No images";
 "Нет подходящих файлов." = "No suitable files.";
 "Ничего не найдено" = "Nothing found";
-"Новая вкладка «Сохранение» в настройках: рядом с оригиналом, в выбранную папку или спрашивать каждый раз; шаблон имени с датой и временем; даты оригинала. Наборы настроек запоминают качество, размер и папку." = "A new Saving tab in Settings: next to the original, to a chosen folder or ask every time; a name template with the date and time; the original's dates. Presets remember quality, size and folder.";
-"Новые форматы и языки" = "New formats and languages";
 "Новый набор" = "New preset";
 "Ножницы — разрезать после страницы, клик по странице — убрать её." = "Scissors cut after a page; click a page to leave it out.";
 "Номер" = "Number";
@@ -558,6 +555,7 @@
 "Текст" = "Text";
 "Текст на этом кадре не найден." = "No text found in this frame.";
 "Текст не найден" = "No text found";
+"Текст, логотип или всё вместе на фото и видео: один знак в нужном месте или мозаика на весь кадр. На видео знак может двигаться: отскакивать от краёв, падать дождём, идти по кругу или по спирали." = "Text, a logo or both on photos and videos: a single mark where you want it, or tiles across the whole frame. On video the mark can move: bounce off the edges, fall like rain, or go in a circle or a spiral.";
 "Тема" = "Subject";
 "Температура" = "Temperature";
 "Тени" = "Shadows";
@@ -608,6 +606,7 @@
 "Фон" = "Background";
 "Фоновое изображение" = "Background image";
 "Формат" = "Format";
+"Формат Favicon на обратной стороне колеса конвертации собирает из картинки архив для сайта: favicon.ico, PNG, значки для iPhone и Android и готовые теги для страницы." = "The Favicon format on the back of the Convert wheel turns a picture into an archive for a website: favicon.ico, PNGs, icons for iPhone and Android, and ready-made tags for the page.";
 "Формат видео" = "Video format";
 "Фото" = "Photos";
 "Хром" = "Chrome";
@@ -616,11 +615,11 @@
 "Цвет волны" = "Wave colour";
 "Цвет фона" = "Background colour";
 "Цвета" = "Colours";
+"Цветной вектор" = "Colour vectors";
 "Цветов: %lld" = "Colours: %lld";
 "Цель" = "Target";
 "Цикл" = "Cycle";
 "Часть %lld" = "Part %lld";
-"Чтение DDS, DICOM, CAB и DMG; запись ICO, ICNS, PSD, TGA, EXR, 7Z и ISO. Интерфейс теперь ещё и на немецком, французском, португальском, китайском и японском." = "Reading DDS, DICOM, CAB and DMG; writing ICO, ICNS, PSD, TGA, EXR, 7Z and ISO. The interface now also comes in German, French, Portuguese, Chinese and Japanese.";
 "Что нового" = "What's New";
 "Что нового в Mangosteen %@" = "What's new in Mangosteen %@";
 "Что нового…" = "What's New…";
@@ -633,6 +632,7 @@
 "Шрифт" = "Font";
 "Шумоподавление" = "Noise reduction";
 "Экспозиция" = "Exposure";
+"Электронные книги" = "E-books";
 "Этот формат можно просматривать только по кадрам" = "This format can only be viewed frame by frame";
 "Эффект стекла" = "Glass effect";
 "Эффекты" = "Effects";

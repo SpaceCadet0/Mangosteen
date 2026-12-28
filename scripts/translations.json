@@ -386,6 +386,15 @@
   "zh-Hans": "800 Hz",
   "ja": "800 Hz"
  },
+ "EPUB и FB2 превращаются друг в друга, в PDF, Word, текст и Markdown, а документ — в книгу. Между EPUB и FB2 сохраняются главы и картинки.": {
+  "en": "EPUB and FB2 convert into each other and into PDF, Word, text and Markdown, and a document becomes a book. Chapters and pictures are kept between EPUB and FB2.",
+  "es": "EPUB y FB2 se convierten entre sí y a PDF, Word, texto y Markdown, y un documento se convierte en libro. Entre EPUB y FB2 se conservan los capítulos y las imágenes.",
+  "de": "EPUB und FB2 lassen sich ineinander sowie in PDF, Word, Text und Markdown umwandeln, und aus einem Dokument wird ein Buch. Zwischen EPUB und FB2 bleiben Kapitel und Bilder erhalten.",
+  "fr": "EPUB et FB2 se convertissent l’un en l’autre et en PDF, Word, texte et Markdown, et un document devient un livre. Entre EPUB et FB2, les chapitres et les images sont conservés.",
+  "pt-BR": "EPUB e FB2 são convertidos um no outro e em PDF, Word, texto e Markdown, e um documento vira livro. Entre EPUB e FB2, os capítulos e as imagens são mantidos.",
+  "zh-Hans": "EPUB 和 FB2 可以互相转换，也可转为 PDF、Word、文本和 Markdown；文档也能变成电子书。EPUB 与 FB2 互转时会保留章节和图片。",
+  "ja": "EPUB と FB2 を相互に、また PDF、Word、テキスト、Markdown に変換でき、書類を電子書籍にもできます。EPUB と FB2 の間では章と画像が保たれます。"
+ },
  "HEVC (H.265) — меньше файл, сжатие дольше": {
   "en": "HEVC (H.265) — smaller file, slower to compress",
   "es": "HEVC (H.265) — archivo más pequeño, compresión más lenta",
@@ -458,6 +467,15 @@
   "zh-Hans": "WAV、FLAC 和 AIFF 保存为 M4A (AAC)；其他格式保持不变。",
   "ja": "WAV、FLAC、AIFF は M4A（AAC）で保存され、ほかの形式はそのままです。"
  },
+ "macOS снова видит теги MP4 и M4A после правки, а ролики с iPhone сохраняют место и дату съёмки. «Скрыть» на видео закрывает область целиком и убирает геометку. Распаковка DMG больше не копирует папку «Программы».": {
+  "en": "macOS sees the tags of MP4 and M4A again after editing, and iPhone clips keep their place and date. Redacting a video covers the whole area and removes the location. Unpacking a DMG no longer copies the Applications folder.",
+  "es": "macOS vuelve a ver las etiquetas de MP4 y M4A después de editarlas, y los vídeos del iPhone conservan el lugar y la fecha. Al ocultar zonas de un vídeo se cubre toda el área y se elimina la ubicación. Al extraer un DMG ya no se copia la carpeta Aplicaciones.",
+  "de": "macOS erkennt die Tags von MP4 und M4A nach dem Bearbeiten wieder, und iPhone-Videos behalten Ort und Datum. Beim Verdecken im Video wird der ganze Bereich abgedeckt und der Standort entfernt. Beim Entpacken eines DMG wird der Ordner „Programme“ nicht mehr mitkopiert.",
+  "fr": "macOS voit de nouveau les tags des MP4 et M4A après modification, et les vidéos d’iPhone gardent leur lieu et leur date. Masquer une zone d’une vidéo la couvre entièrement et supprime la position. L’extraction d’un DMG ne copie plus le dossier Applications.",
+  "pt-BR": "O macOS volta a ver as tags de MP4 e M4A depois da edição, e os vídeos do iPhone mantêm o local e a data. Ocultar uma área do vídeo cobre toda a região e remove a localização. Extrair um DMG não copia mais a pasta Aplicativos.",
+  "zh-Hans": "编辑后，macOS 能重新识别 MP4 和 M4A 的标签，iPhone 视频也会保留拍摄地点和日期。遮盖视频时会完整覆盖所选区域并移除位置信息。解压 DMG 时不再复制“应用程序”文件夹。",
+  "ja": "編集後も macOS が MP4 と M4A のタグを認識し、iPhone の動画は撮影場所と日付を保ちます。動画の一部を隠すと範囲全体が覆われ、位置情報も削除されます。DMG の展開で「アプリケーション」フォルダがコピーされることもなくなりました。"
+ },
  "{name} — имя оригинала, {date} — дата, {time} — время, {format} — формат результата. Если имя занято, добавляется номер: «фото 2».": {
   "en": "{name} is the original's name, {date} the date, {time} the time, {format} the result's format. If the name is taken, a number is added: “photo 2”.",
   "es": "{name} es el nombre del original, {date} la fecha, {time} la hora, {format} el formato del resultado. Si el nombre ya existe, se añade un número: «foto 2».",
@@ -503,23 +521,14 @@
   "zh-Hans": "“%@”不是 HDR 视频，无需转换。",
   "ja": "「%@」は HDR ではないため、変換するものがありません。"
  },
- "«В вектор» превращает логотип, рисунок или скан в SVG — чёрно-белый или до 16 цветов, с белым фоном или без него. В предпросмотре оригинал и результат рядом: колёсико приближает, перетаскивание двигает, чтобы сравнить детали.": {
-  "en": "“To vector” turns a logo, drawing or scan into SVG — black and white or up to 16 colours, with or without a white background. The preview shows the original and the result side by side: the scroll wheel zooms and dragging moves, to compare the details.",
-  "es": "«A vector» convierte un logotipo, dibujo o escaneo en SVG: en blanco y negro o hasta 16 colores, con o sin fondo blanco. La vista previa muestra el original y el resultado lado a lado: la rueda amplía y arrastrar desplaza, para comparar los detalles.",
-  "de": "„In Vektor“ macht aus einem Logo, einer Zeichnung oder einem Scan ein SVG — schwarzweiß oder mit bis zu 16 Farben, mit oder ohne weißen Hintergrund. Die Vorschau zeigt Original und Ergebnis nebeneinander: Mausrad zoomt, Ziehen verschiebt, um die Details zu vergleichen.",
-  "fr": "« En vecteur » transforme un logo, un dessin ou un scan en SVG — noir et blanc ou jusqu’à 16 couleurs, avec ou sans fond blanc. L’aperçu montre l’original et le résultat côte à côte : la molette zoome et glisser déplace, pour comparer les détails.",
-  "pt-BR": "“Para vetor” transforma um logotipo, desenho ou digitalização em SVG — preto e branco ou até 16 cores, com ou sem fundo branco. A pré-visualização mostra o original e o resultado lado a lado: a roda do mouse aproxima e arrastar move, para comparar os detalhes.",
-  "zh-Hans": "“转为矢量”可将标志、绘图或扫描件转为 SVG — 黑白或最多 16 种颜色，可带或不带白色背景。预览中原图和结果并排显示：滚轮缩放，拖移平移，便于比较细节。",
-  "ja": "「ベクターに」はロゴ、イラスト、スキャンを SVG に変換します。白黒または最大 16 色で、白い背景の有無も選べます。プレビューでは元の画像と結果が並び、ホイールでズーム、ドラッグで移動して細部を比べられます。"
- },
- "«Речь в текст» на колесе инструментов делает SRT, VTT или ASS из того, что говорят в видео и аудио. Речь распознаётся на этом Mac, ничего не отправляется в сеть.": {
-  "en": "“Speech to text” on the Tools wheel makes SRT, VTT or ASS from what is said in video and audio. Speech is recognised on this Mac; nothing is sent over the network.",
-  "es": "«Voz a texto» en la rueda de herramientas crea SRT, VTT o ASS a partir de lo que se dice en vídeos y audios. La voz se reconoce en este Mac; no se envía nada por la red.",
-  "de": "„Sprache zu Text“ im Werkzeug-Rad erstellt SRT, VTT oder ASS aus dem, was in Video und Audio gesprochen wird. Die Sprache wird auf diesem Mac erkannt; nichts wird über das Netzwerk gesendet.",
-  "fr": "« Parole en texte » sur la roue des outils crée des SRT, VTT ou ASS à partir de ce qui est dit dans les vidéos et l’audio. La parole est reconnue sur ce Mac ; rien n’est envoyé sur le réseau.",
-  "pt-BR": "“Fala em texto” na roda de ferramentas cria SRT, VTT ou ASS a partir do que é dito em vídeos e áudios. A fala é reconhecida neste Mac; nada é enviado pela rede.",
-  "zh-Hans": "工具转盘上的“语音转文字”可根据视频和音频中的语音生成 SRT、VTT 或 ASS。语音在此 Mac 上识别，不会通过网络发送任何内容。",
-  "ja": "ツールホイールの「音声をテキストに」は、ビデオやオーディオで話されている内容から SRT、VTT、ASS を作成します。音声はこの Mac 上で認識され、ネットワークには何も送信されません。"
+ "«В вектор» теперь точнее обводит цветные логотипы и рисунки и лучше сохраняет их цвета в SVG.": {
+  "en": "“To vector” now traces colour logos and drawings more precisely and keeps their colours better in the SVG.",
+  "es": "«A vector» ahora traza con más precisión los logotipos y dibujos en color y conserva mejor sus colores en el SVG.",
+  "de": "„In Vektor“ zeichnet farbige Logos und Zeichnungen jetzt genauer nach und erhält ihre Farben im SVG besser.",
+  "fr": "« En vecteur » trace désormais plus précisément les logos et dessins en couleur et conserve mieux leurs couleurs dans le SVG.",
+  "pt-BR": "“Para vetor” agora traça logotipos e desenhos coloridos com mais precisão e mantém melhor as cores no SVG.",
+  "zh-Hans": "“转为矢量”现在能更精确地描摹彩色标志和绘图，并在 SVG 中更好地保留颜色。",
+  "ja": "「ベクターに」がカラーのロゴやイラストをより正確になぞり、SVG での色の再現も良くなりました。"
  },
  "Авто": {
   "en": "Auto",
@@ -817,6 +826,15 @@
   "pt-BR": "Em uma pasta escolhida",
   "zh-Hans": "存到所选文件夹",
   "ja": "選んだフォルダへ"
+ },
+ "Важные исправления": {
+  "en": "Important fixes",
+  "es": "Correcciones importantes",
+  "de": "Wichtige Korrekturen",
+  "fr": "Corrections importantes",
+  "pt-BR": "Correções importantes",
+  "zh-Hans": "重要修复",
+  "ja": "重要な修正"
  },
  "Введите координаты в градусах, например 55.7558 и 37.6173": {
   "en": "Enter coordinates in degrees, e.g. 55.7558 and 37.6173",
@@ -1691,6 +1709,15 @@
   "zh-Hans": "水印",
   "ja": "透かし"
  },
+ "Значки для сайта": {
+  "en": "Website icons",
+  "es": "Iconos para sitios web",
+  "de": "Symbole für Websites",
+  "fr": "Icônes pour site web",
+  "pt-BR": "Ícones para sites",
+  "zh-Hans": "网站图标",
+  "ja": "サイト用アイコン"
+ },
  "Изменение размера": {
   "en": "Resizing",
   "es": "Cambiando tamaño",
@@ -1988,15 +2015,6 @@
   "zh-Hans": "图片",
   "ja": "画像"
  },
- "Картинка в вектор": {
-  "en": "Picture to vector",
-  "es": "Imagen a vector",
-  "de": "Bild in Vektor",
-  "fr": "Image en vecteur",
-  "pt-BR": "Imagem em vetor",
-  "zh-Hans": "图片转矢量",
-  "ja": "画像をベクターに"
- },
  "Картинка из браузера": {
   "en": "Picture from browser",
   "es": "Imagen del navegador",
@@ -2285,15 +2303,6 @@
   "zh-Hans": "存储位置",
   "ja": "保存場所"
  },
- "Куда сохранять и как называть": {
-  "en": "Where to save and what to call it",
-  "es": "Dónde guardar y cómo llamarlo",
-  "de": "Wo speichern und wie benennen",
-  "fr": "Où enregistrer et comment nommer",
-  "pt-BR": "Onde salvar e como nomear",
-  "zh-Hans": "存储位置与命名",
-  "ja": "保存先と名前の付け方"
- },
  "Л": {
   "en": "L",
   "es": "I",
@@ -2455,15 +2464,6 @@
   "pt-BR": "Zoom: pinça, ⌘ ou ⌥ + roda do mouse; role para mover",
   "zh-Hans": "缩放：双指捏合，或 ⌘/⌥ + 滚轮；滚动以移动",
   "ja": "ズーム：ピンチ、または ⌘ か ⌥ + スクロールホイール。スクロールで移動"
- },
- "Мелкие инструменты": {
-  "en": "Small tools",
-  "es": "Pequeñas herramientas",
-  "de": "Kleine Werkzeuge",
-  "fr": "Petits outils",
-  "pt-BR": "Pequenas ferramentas",
-  "zh-Hans": "小工具",
-  "ja": "小さなツール"
  },
  "Метаданные": {
   "en": "Metadata",
@@ -2951,15 +2951,6 @@
   "zh-Hans": "不透明度",
   "ja": "不透明度"
  },
- "Несколько страниц PDF на листе и деление по диапазонам «1-3, 8, 12-»; видео без чёрных полос и HDR → SDR; метаданные видео, аудио и PDF; видео из Live Photo; миниатюры и «Открыть в» в недавних результатах.": {
-  "en": "Several PDF pages per sheet and splitting by ranges like “1-3, 8, 12-”; video without black bars and HDR → SDR; metadata for video, audio and PDF; video from Live Photos; thumbnails and “Open With” in recent results.",
-  "es": "Varias páginas de PDF por hoja y división por intervalos como «1-3, 8, 12-»; vídeo sin franjas negras y HDR → SDR; metadatos de vídeo, audio y PDF; vídeo de Live Photos; miniaturas y «Abrir con» en los resultados recientes.",
-  "de": "Mehrere PDF-Seiten pro Blatt und Teilen nach Bereichen wie „1-3, 8, 12-“; Video ohne schwarze Balken und HDR → SDR; Metadaten für Video, Audio und PDF; Video aus Live Photos; Miniaturen und „Öffnen in“ bei den letzten Ergebnissen.",
-  "fr": "Plusieurs pages PDF par feuille et découpe par plages comme « 1-3, 8, 12- » ; vidéo sans bandes noires et HDR → SDR ; métadonnées des vidéos, de l’audio et des PDF ; vidéo des Live Photos ; vignettes et « Ouvrir avec » dans les résultats récents.",
-  "pt-BR": "Várias páginas de PDF por folha e divisão por intervalos como “1-3, 8, 12-”; vídeo sem faixas pretas e HDR → SDR; metadados de vídeo, áudio e PDF; vídeo de Live Photos; miniaturas e “Abrir com” nos resultados recentes.",
-  "zh-Hans": "多个 PDF 页面合到一页，以及按“1-3, 8, 12-”这样的范围拆分；去除视频黑边和 HDR → SDR；视频、音频和 PDF 的元数据；实况照片中的视频；最近结果中的缩略图和“打开方式”。",
-  "ja": "PDF の複数ページを 1 枚にまとめる機能と「1-3, 8, 12-」のような範囲での分割、ビデオの黒帯除去と HDR → SDR、ビデオ・オーディオ・PDF のメタデータ、Live Photo のビデオ、最近の結果のサムネールと「このアプリで開く」。"
- },
  "Нет": {
   "en": "None",
   "es": "Ninguno",
@@ -3013,24 +3004,6 @@
   "pt-BR": "Nada encontrado",
   "zh-Hans": "未找到任何内容",
   "ja": "見つかりません"
- },
- "Новая вкладка «Сохранение» в настройках: рядом с оригиналом, в выбранную папку или спрашивать каждый раз; шаблон имени с датой и временем; даты оригинала. Наборы настроек запоминают качество, размер и папку.": {
-  "en": "A new Saving tab in Settings: next to the original, to a chosen folder or ask every time; a name template with the date and time; the original's dates. Presets remember quality, size and folder.",
-  "es": "Nueva pestaña Guardado en Ajustes: junto al original, en una carpeta elegida o preguntar cada vez; plantilla de nombre con fecha y hora; fechas del original. Los ajustes predefinidos recuerdan calidad, tamaño y carpeta.",
-  "de": "Neuer Tab „Speichern“ in den Einstellungen: neben dem Original, in einen gewählten Ordner oder jedes Mal fragen; eine Namensvorlage mit Datum und Uhrzeit; die Daten des Originals. Voreinstellungen merken sich Qualität, Größe und Ordner.",
-  "fr": "Nouvel onglet Enregistrement dans les Réglages : à côté de l’original, dans un dossier choisi ou demander à chaque fois ; modèle de nom avec date et heure ; dates de l’original. Les préréglages retiennent qualité, taille et dossier.",
-  "pt-BR": "Nova aba Salvamento nos Ajustes: ao lado do original, em uma pasta escolhida ou perguntar sempre; modelo de nome com data e hora; datas do original. Os predefinidos guardam qualidade, tamanho e pasta.",
-  "zh-Hans": "设置中新增“存储”标签页：存到原文件旁、所选文件夹或每次询问；带日期和时间的命名模板；保留原文件日期。预设会记住质量、大小和文件夹。",
-  "ja": "設定に新しい「保存」タブ：元のファイルの隣、選んだフォルダ、または毎回確認。日付と時刻を含む名前のテンプレート、元のファイルの日付。プリセットは品質、サイズ、フォルダを記憶します。"
- },
- "Новые форматы и языки": {
-  "en": "New formats and languages",
-  "es": "Nuevos formatos e idiomas",
-  "de": "Neue Formate und Sprachen",
-  "fr": "Nouveaux formats et langues",
-  "pt-BR": "Novos formatos e idiomas",
-  "zh-Hans": "新格式和语言",
-  "ja": "新しい形式と言語"
  },
  "Новый набор": {
   "en": "New preset",
@@ -5030,6 +5003,15 @@
   "zh-Hans": "未找到文本",
   "ja": "テキストが見つかりません"
  },
+ "Текст, логотип или всё вместе на фото и видео: один знак в нужном месте или мозаика на весь кадр. На видео знак может двигаться: отскакивать от краёв, падать дождём, идти по кругу или по спирали.": {
+  "en": "Text, a logo or both on photos and videos: a single mark where you want it, or tiles across the whole frame. On video the mark can move: bounce off the edges, fall like rain, or go in a circle or a spiral.",
+  "es": "Texto, un logotipo o ambos en fotos y vídeos: una sola marca donde quieras o un mosaico en todo el encuadre. En vídeo la marca puede moverse: rebotar en los bordes, caer como lluvia o girar en círculo o en espiral.",
+  "de": "Text, Logo oder beides auf Fotos und Videos: ein einzelnes Zeichen an der gewünschten Stelle oder ein Kachelmuster über das ganze Bild. Im Video kann sich das Zeichen bewegen: von den Rändern abprallen, wie Regen fallen, im Kreis oder in einer Spirale laufen.",
+  "fr": "Du texte, un logo ou les deux sur vos photos et vidéos : une seule marque à l’endroit voulu ou une mosaïque sur toute l’image. En vidéo, la marque peut bouger : rebondir sur les bords, tomber en pluie, tourner en cercle ou en spirale.",
+  "pt-BR": "Texto, logotipo ou ambos em fotos e vídeos: uma única marca onde você quiser ou um mosaico em todo o quadro. No vídeo, a marca pode se mover: quicar nas bordas, cair como chuva, girar em círculo ou em espiral.",
+  "zh-Hans": "在照片和视频上添加文字、标志或两者：可在指定位置放一个水印，也可平铺整个画面。视频中的水印还能移动：碰到边缘反弹、像雨一样落下、沿圆形或螺旋运动。",
+  "ja": "写真や動画に文字、ロゴ、またはその両方を入れられます。好きな位置に 1 つだけ、または画面全体にタイル状に。動画では、端で跳ね返る、雨のように落ちる、円や渦を描くなど、動かすこともできます。"
+ },
  "Тема": {
   "en": "Subject",
   "es": "Asunto",
@@ -5480,6 +5462,15 @@
   "zh-Hans": "格式",
   "ja": "形式"
  },
+ "Формат Favicon на обратной стороне колеса конвертации собирает из картинки архив для сайта: favicon.ico, PNG, значки для iPhone и Android и готовые теги для страницы.": {
+  "en": "The Favicon format on the back of the Convert wheel turns a picture into an archive for a website: favicon.ico, PNGs, icons for iPhone and Android, and ready-made tags for the page.",
+  "es": "El formato Favicon, en el reverso de la rueda de conversión, convierte una imagen en un archivo para un sitio web: favicon.ico, PNG, iconos para iPhone y Android y etiquetas listas para la página.",
+  "de": "Das Format Favicon auf der Rückseite des Konvertieren-Rads macht aus einem Bild ein Archiv für eine Website: favicon.ico, PNGs, Symbole für iPhone und Android und fertige Tags für die Seite.",
+  "fr": "Le format Favicon, au dos de la roue de conversion, transforme une image en archive pour un site web : favicon.ico, PNG, icônes pour iPhone et Android et balises prêtes à coller.",
+  "pt-BR": "O formato Favicon, no verso da roda de conversão, transforma uma imagem em um arquivo para sites: favicon.ico, PNGs, ícones para iPhone e Android e tags prontas para a página.",
+  "zh-Hans": "转换轮盘背面的 Favicon 格式可将图片制成网站图标压缩包：favicon.ico、PNG、iPhone 和 Android 图标，以及可直接用于网页的标签。",
+  "ja": "変換ホイールの裏面にある Favicon 形式は、画像からサイト用のアーカイブを作ります。favicon.ico、PNG、iPhone と Android 用のアイコン、ページにそのまま使えるタグが入ります。"
+ },
  "Формат видео": {
   "en": "Video format",
   "es": "Formato de vídeo",
@@ -5552,6 +5543,15 @@
   "zh-Hans": "彩色",
   "ja": "カラー"
  },
+ "Цветной вектор": {
+  "en": "Colour vectors",
+  "es": "Vectores en color",
+  "de": "Farbige Vektoren",
+  "fr": "Vecteurs en couleur",
+  "pt-BR": "Vetores coloridos",
+  "zh-Hans": "彩色矢量图",
+  "ja": "カラーのベクター"
+ },
  "Цветов: %lld": {
   "en": "Colours: %lld",
   "es": "Colores: %lld",
@@ -5587,15 +5587,6 @@
   "pt-BR": "Parte %lld",
   "zh-Hans": "第 %lld 部分",
   "ja": "パート %lld"
- },
- "Чтение DDS, DICOM, CAB и DMG; запись ICO, ICNS, PSD, TGA, EXR, 7Z и ISO. Интерфейс теперь ещё и на немецком, французском, португальском, китайском и японском.": {
-  "en": "Reading DDS, DICOM, CAB and DMG; writing ICO, ICNS, PSD, TGA, EXR, 7Z and ISO. The interface now also comes in German, French, Portuguese, Chinese and Japanese.",
-  "es": "Lectura de DDS, DICOM, CAB y DMG; escritura de ICO, ICNS, PSD, TGA, EXR, 7Z e ISO. La interfaz ahora también está en alemán, francés, portugués, chino y japonés.",
-  "de": "Lesen von DDS, DICOM, CAB und DMG; Schreiben von ICO, ICNS, PSD, TGA, EXR, 7Z und ISO. Die Oberfläche gibt es jetzt auch auf Deutsch, Französisch, Portugiesisch, Chinesisch und Japanisch.",
-  "fr": "Lecture des DDS, DICOM, CAB et DMG ; écriture en ICO, ICNS, PSD, TGA, EXR, 7Z et ISO. L’interface existe désormais aussi en allemand, français, portugais, chinois et japonais.",
-  "pt-BR": "Leitura de DDS, DICOM, CAB e DMG; gravação de ICO, ICNS, PSD, TGA, EXR, 7Z e ISO. A interface agora também está em alemão, francês, português, chinês e japonês.",
-  "zh-Hans": "可读取 DDS、DICOM、CAB 和 DMG；可写入 ICO、ICNS、PSD、TGA、EXR、7Z 和 ISO。界面现在还支持德语、法语、葡萄牙语、中文和日语。",
-  "ja": "DDS、DICOM、CAB、DMG の読み込み、ICO、ICNS、PSD、TGA、EXR、7Z、ISO の書き出しに対応。インターフェイスはドイツ語、フランス語、ポルトガル語、中国語、日本語にも対応しました。"
  },
  "Что нового": {
   "en": "What's New",
@@ -5704,6 +5695,15 @@
   "pt-BR": "Exposição",
   "zh-Hans": "曝光",
   "ja": "露出"
+ },
+ "Электронные книги": {
+  "en": "E-books",
+  "es": "Libros electrónicos",
+  "de": "E-Books",
+  "fr": "Livres numériques",
+  "pt-BR": "Livros digitais",
+  "zh-Hans": "电子书",
+  "ja": "電子書籍"
  },
  "Этот формат можно просматривать только по кадрам": {
   "en": "This format can only be viewed frame by frame",

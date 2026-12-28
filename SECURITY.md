@@ -6,7 +6,7 @@ Mangosteen is a small personal project, so only the latest release receives secu
 
 | Version | Supported |
 |---|---|
-| 0.8.x (latest) | Yes |
+| Latest release (0.10.x) | Yes |
 | Older | No |
 
 ## Reporting a vulnerability
@@ -27,12 +27,13 @@ notes unless you prefer otherwise.
 
 ## Scope
 
-Mangosteen works offline: it makes no network requests and collects no data. Its attack surface is the files it
+Mangosteen works offline and collects no data. Its only own network request is Check for Updates, made when you
+click it; macOS may also download a speech model the first time speech is recognised. Its attack surface is the files it
 opens. Reports are especially welcome for:
 
 - files that make Mangosteen or a bundled tool crash, hang or run code when converted, previewed or edited;
 - results written outside the folder of the original file, or originals being changed or deleted;
-- bundled tools (FFmpeg, ffprobe, cwebp, gif2webp) shipped in an outdated version with a known vulnerability.
+- bundled tools (FFmpeg, ffprobe, cwebp, gif2webp, vtracer) shipped in an outdated version with a known vulnerability.
 
 Bugs in FFmpeg or libwebp themselves should also be reported upstream to
 [FFmpeg](https://ffmpeg.org/security.html) or [libwebp](https://chromium.googlesource.com/webm/libwebp).

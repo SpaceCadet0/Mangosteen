@@ -42,6 +42,7 @@
 "1000 Гц" = "1000 Hz";
 "1500 Гц" = "1500 Hz";
 "800 Гц" = "800 Hz";
+"EPUB и FB2 превращаются друг в друга, в PDF, Word, текст и Markdown, а документ — в книгу. Между EPUB и FB2 сохраняются главы и картинки." = "EPUB und FB2 lassen sich ineinander sowie in PDF, Word, Text und Markdown umwandeln, und aus einem Dokument wird ein Buch. Zwischen EPUB und FB2 bleiben Kapitel und Bilder erhalten.";
 "HEVC (H.265) — меньше файл, сжатие дольше" = "HEVC (H.265) — kleinere Datei, langsamere Komprimierung";
 "Live → видео" = "Live → Video";
 "Mangosteen %@ — самая новая версия." = "Mangosteen %@ ist die neueste Version.";
@@ -50,13 +51,13 @@
 "PDF защищён паролем" = "Das PDF ist passwortgeschützt";
 "PNG, TIFF и другие форматы без потерь будут сохранены как %@." = "PNG, TIFF und andere verlustfreie Formate werden als %@ gespeichert.";
 "WAV, FLAC и AIFF сохраняются в M4A (AAC), остальные — в своём формате." = "WAV, FLAC und AIFF werden als M4A (AAC) gespeichert; andere Formate bleiben, wie sie sind.";
+"macOS снова видит теги MP4 и M4A после правки, а ролики с iPhone сохраняют место и дату съёмки. «Скрыть» на видео закрывает область целиком и убирает геометку. Распаковка DMG больше не копирует папку «Программы»." = "macOS erkennt die Tags von MP4 und M4A nach dem Bearbeiten wieder, und iPhone-Videos behalten Ort und Datum. Beim Verdecken im Video wird der ganze Bereich abgedeckt und der Standort entfernt. Beim Entpacken eines DMG wird der Ordner „Programme“ nicht mehr mitkopiert.";
 "{name} — имя оригинала, {date} — дата, {time} — время, {format} — формат результата. Если имя занято, добавляется номер: «фото 2»." = "{name} ist der Name des Originals, {date} das Datum, {time} die Uhrzeit, {format} das Format des Ergebnisses. Ist der Name vergeben, wird eine Zahl angehängt: „Foto 2“.";
 "«%@» защищён паролем." = "„%@“ ist passwortgeschützt.";
 "«%@» не читается как JSON." = "„%@“ kann nicht als JSON gelesen werden.";
 "«%@» не читается как электронная книга." = "„%@“ kann nicht als E-Book gelesen werden.";
 "«%@» снято не в HDR — переводить нечего." = "„%@“ ist kein HDR-Video – es gibt nichts umzuwandeln.";
-"«В вектор» превращает логотип, рисунок или скан в SVG — чёрно-белый или до 16 цветов, с белым фоном или без него. В предпросмотре оригинал и результат рядом: колёсико приближает, перетаскивание двигает, чтобы сравнить детали." = "„In Vektor“ macht aus einem Logo, einer Zeichnung oder einem Scan ein SVG — schwarzweiß oder mit bis zu 16 Farben, mit oder ohne weißen Hintergrund. Die Vorschau zeigt Original und Ergebnis nebeneinander: Mausrad zoomt, Ziehen verschiebt, um die Details zu vergleichen.";
-"«Речь в текст» на колесе инструментов делает SRT, VTT или ASS из того, что говорят в видео и аудио. Речь распознаётся на этом Mac, ничего не отправляется в сеть." = "„Sprache zu Text“ im Werkzeug-Rad erstellt SRT, VTT oder ASS aus dem, was in Video und Audio gesprochen wird. Die Sprache wird auf diesem Mac erkannt; nichts wird über das Netzwerk gesendet.";
+"«В вектор» теперь точнее обводит цветные логотипы и рисунки и лучше сохраняет их цвета в SVG." = "„In Vektor“ zeichnet farbige Logos und Zeichnungen jetzt genauer nach und erhält ihre Farben im SVG besser.";
 "Авто" = "Automatisch";
 "Автозапуск" = "Beim Anmelden starten";
 "Автор" = "Autor";
@@ -90,6 +91,7 @@
 "В архив" = "Archivieren";
 "В вектор" = "In Vektor";
 "В выбранную папку" = "In einen gewählten Ordner";
+"Важные исправления" = "Wichtige Korrekturen";
 "Введите координаты в градусах, например 55.7558 и 37.6173" = "Koordinaten in Grad eingeben, z. B. 55.7558 und 37.6173";
 "Введите текст или выберите логотип" = "Text eingeben oder Logo wählen";
 "Вектор" = "Vektor";
@@ -187,6 +189,7 @@
 "Зелёный" = "Grün";
 "Зерно" = "Körnung";
 "Знак" = "Zeichen";
+"Значки для сайта" = "Symbole für Websites";
 "Изменение размера" = "Größe ändern";
 "Изменения применятся ко всем %@. Справа показаны данные первого." = "Änderungen gelten für alle %@. Die erste Datei wird rechts gezeigt.";
 "Изменить дату" = "Datum ändern";
@@ -220,7 +223,6 @@
 "Каналы" = "Kanäle";
 "Карандаш" = "Stift";
 "Картинка" = "Bild";
-"Картинка в вектор" = "Bild in Vektor";
 "Картинка из браузера" = "Bild aus dem Browser";
 "Картинки" = "Bilder";
 "Качество" = "Qualität";
@@ -253,7 +255,6 @@
 "Куда переместить: %@" = "%@ verschieben nach:";
 "Куда сохранить результат?" = "Wo soll das Ergebnis gespeichert werden?";
 "Куда сохранять" = "Speicherort";
-"Куда сохранять и как называть" = "Wo speichern und wie benennen";
 "Л" = "L";
 "Левый канал" = "Linker Kanal";
 "Линия" = "Linie";
@@ -272,7 +273,6 @@
 "Маркер" = "Textmarker";
 "Масштаб" = "Zoom";
 "Масштаб: щипок, ⌘ или ⌥ + колёсико; прокрутка — сдвиг" = "Zoomen: Pinch, ⌘ oder ⌥ + Mausrad; scrollen zum Verschieben";
-"Мелкие инструменты" = "Kleine Werkzeuge";
 "Метаданные" = "Metadaten";
 "Метаданных нет" = "Keine Metadaten";
 "Минимальный размер" = "Kleinste Größe";
@@ -327,15 +327,12 @@
 "Неизвестный автор" = "Unbekannter Autor";
 "Неизвестный формат файла «%@»." = "Unbekanntes Dateiformat: „%@“.";
 "Непрозрачность" = "Deckkraft";
-"Несколько страниц PDF на листе и деление по диапазонам «1-3, 8, 12-»; видео без чёрных полос и HDR → SDR; метаданные видео, аудио и PDF; видео из Live Photo; миниатюры и «Открыть в» в недавних результатах." = "Mehrere PDF-Seiten pro Blatt und Teilen nach Bereichen wie „1-3, 8, 12-“; Video ohne schwarze Balken und HDR → SDR; Metadaten für Video, Audio und PDF; Video aus Live Photos; Miniaturen und „Öffnen in“ bei den letzten Ergebnissen.";
 "Нет" = "Keine";
 "Нет вариантов" = "Keine Optionen";
 "Нет видео" = "Kein Video";
 "Нет изображений" = "Keine Bilder";
 "Нет подходящих файлов." = "Keine passenden Dateien.";
 "Ничего не найдено" = "Nichts gefunden";
-"Новая вкладка «Сохранение» в настройках: рядом с оригиналом, в выбранную папку или спрашивать каждый раз; шаблон имени с датой и временем; даты оригинала. Наборы настроек запоминают качество, размер и папку." = "Neuer Tab „Speichern“ in den Einstellungen: neben dem Original, in einen gewählten Ordner oder jedes Mal fragen; eine Namensvorlage mit Datum und Uhrzeit; die Daten des Originals. Voreinstellungen merken sich Qualität, Größe und Ordner.";
-"Новые форматы и языки" = "Neue Formate und Sprachen";
 "Новый набор" = "Neue Voreinstellung";
 "Ножницы — разрезать после страницы, клик по странице — убрать её." = "Die Schere trennt nach einer Seite; klicken Sie auf eine Seite, um sie auszulassen.";
 "Номер" = "Nummer";
@@ -558,6 +555,7 @@
 "Текст" = "Text";
 "Текст на этом кадре не найден." = "In diesem Bild wurde kein Text gefunden.";
 "Текст не найден" = "Kein Text gefunden";
+"Текст, логотип или всё вместе на фото и видео: один знак в нужном месте или мозаика на весь кадр. На видео знак может двигаться: отскакивать от краёв, падать дождём, идти по кругу или по спирали." = "Text, Logo oder beides auf Fotos und Videos: ein einzelnes Zeichen an der gewünschten Stelle oder ein Kachelmuster über das ganze Bild. Im Video kann sich das Zeichen bewegen: von den Rändern abprallen, wie Regen fallen, im Kreis oder in einer Spirale laufen.";
 "Тема" = "Thema";
 "Температура" = "Temperatur";
 "Тени" = "Tiefen";
@@ -608,6 +606,7 @@
 "Фон" = "Hintergrund";
 "Фоновое изображение" = "Hintergrundbild";
 "Формат" = "Format";
+"Формат Favicon на обратной стороне колеса конвертации собирает из картинки архив для сайта: favicon.ico, PNG, значки для iPhone и Android и готовые теги для страницы." = "Das Format Favicon auf der Rückseite des Konvertieren-Rads macht aus einem Bild ein Archiv für eine Website: favicon.ico, PNGs, Symbole für iPhone und Android und fertige Tags für die Seite.";
 "Формат видео" = "Videoformat";
 "Фото" = "Fotos";
 "Хром" = "Chrom";
@@ -616,11 +615,11 @@
 "Цвет волны" = "Wellenfarbe";
 "Цвет фона" = "Hintergrundfarbe";
 "Цвета" = "Farben";
+"Цветной вектор" = "Farbige Vektoren";
 "Цветов: %lld" = "Farben: %lld";
 "Цель" = "Ziel";
 "Цикл" = "Zyklus";
 "Часть %lld" = "Teil %lld";
-"Чтение DDS, DICOM, CAB и DMG; запись ICO, ICNS, PSD, TGA, EXR, 7Z и ISO. Интерфейс теперь ещё и на немецком, французском, португальском, китайском и японском." = "Lesen von DDS, DICOM, CAB und DMG; Schreiben von ICO, ICNS, PSD, TGA, EXR, 7Z und ISO. Die Oberfläche gibt es jetzt auch auf Deutsch, Französisch, Portugiesisch, Chinesisch und Japanisch.";
 "Что нового" = "Neuigkeiten";
 "Что нового в Mangosteen %@" = "Neu in Mangosteen %@";
 "Что нового…" = "Neuigkeiten …";
@@ -633,6 +632,7 @@
 "Шрифт" = "Schrift";
 "Шумоподавление" = "Rauschreduzierung";
 "Экспозиция" = "Belichtung";
+"Электронные книги" = "E-Books";
 "Этот формат можно просматривать только по кадрам" = "Dieses Format kann nur Bild für Bild angesehen werden";
 "Эффект стекла" = "Glaseffekt";
 "Эффекты" = "Effekte";

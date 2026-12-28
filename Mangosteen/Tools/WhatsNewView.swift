@@ -11,21 +11,21 @@ enum WhatsNew {
     }
 
     /// The release these slides describe; they are shown once to people updating from an older version.
-    static let version = "0.10.7"
+    static let version = "0.10.8"
     static let seenKey = "whatsNewSeenVersion"
 
     static var slides: [Slide] {
         [
-            Slide(symbol: "square.and.arrow.down.on.square", title: String(localized: "Куда сохранять и как называть"),
-                  text: String(localized: "Новая вкладка «Сохранение» в настройках: рядом с оригиналом, в выбранную папку или спрашивать каждый раз; шаблон имени с датой и временем; даты оригинала. Наборы настроек запоминают качество, размер и папку.")),
-            Slide(symbol: "waveform.and.mic", title: String(localized: "Субтитры из речи"),
-                  text: String(localized: "«Речь в текст» на колесе инструментов делает SRT, VTT или ASS из того, что говорят в видео и аудио. Речь распознаётся на этом Mac, ничего не отправляется в сеть.")),
-            Slide(symbol: "scribble.variable", title: String(localized: "Картинка в вектор"),
-                  text: String(localized: "«В вектор» превращает логотип, рисунок или скан в SVG — чёрно-белый или до 16 цветов, с белым фоном или без него. В предпросмотре оригинал и результат рядом: колёсико приближает, перетаскивание двигает, чтобы сравнить детали.")),
-            Slide(symbol: "wrench.and.screwdriver", title: String(localized: "Мелкие инструменты"),
-                  text: String(localized: "Несколько страниц PDF на листе и деление по диапазонам «1-3, 8, 12-»; видео без чёрных полос и HDR → SDR; метаданные видео, аудио и PDF; видео из Live Photo; миниатюры и «Открыть в» в недавних результатах.")),
-            Slide(symbol: "doc.badge.plus", title: String(localized: "Новые форматы и языки"),
-                  text: String(localized: "Чтение DDS, DICOM, CAB и DMG; запись ICO, ICNS, PSD, TGA, EXR, 7Z и ISO. Интерфейс теперь ещё и на немецком, французском, португальском, китайском и японском.")),
+            Slide(symbol: "c.circle", title: String(localized: "Водяной знак"),
+                  text: String(localized: "Текст, логотип или всё вместе на фото и видео: один знак в нужном месте или мозаика на весь кадр. На видео знак может двигаться: отскакивать от краёв, падать дождём, идти по кругу или по спирали.")),
+            Slide(symbol: "book", title: String(localized: "Электронные книги"),
+                  text: String(localized: "EPUB и FB2 превращаются друг в друга, в PDF, Word, текст и Markdown, а документ — в книгу. Между EPUB и FB2 сохраняются главы и картинки.")),
+            Slide(symbol: "scribble.variable", title: String(localized: "Цветной вектор"),
+                  text: String(localized: "«В вектор» теперь точнее обводит цветные логотипы и рисунки и лучше сохраняет их цвета в SVG.")),
+            Slide(symbol: "globe", title: String(localized: "Значки для сайта"),
+                  text: String(localized: "Формат Favicon на обратной стороне колеса конвертации собирает из картинки архив для сайта: favicon.ico, PNG, значки для iPhone и Android и готовые теги для страницы.")),
+            Slide(symbol: "checkmark.shield", title: String(localized: "Важные исправления"),
+                  text: String(localized: "macOS снова видит теги MP4 и M4A после правки, а ролики с iPhone сохраняют место и дату съёмки. «Скрыть» на видео закрывает область целиком и убирает геометку. Распаковка DMG больше не копирует папку «Программы».")),
         ]
     }
 
