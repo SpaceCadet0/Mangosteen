@@ -170,6 +170,7 @@
 "Другой цвет" = "Other colour";
 "Дублировать" = "Duplicate";
 "Если в папку нельзя записывать, например это образ диска, результат сохраняется в «Загрузки». Оригинал никогда не меняется." = "If the folder cannot be written to, a disk image for one, the result is saved to Downloads. The original is never changed.";
+"Если вы меняли теги ролика MOV в версии 0.10.7, при новой правке он сохранит место съёмки, комментарий и остальные теги." = "If you changed the tags of a MOV clip in version 0.10.7, it now keeps its place, comment and other tags when you edit it again.";
 "Если у колеса есть обратная сторона, в его центре видно «↻ ещё N». Чтобы перевернуть колесо, прокрутите над ним колёсико мыши или нажмите Tab, пока держите файл; без файла можно щёлкнуть по центру. Сторона дольки общая для всех файлов: например, PNG стоит одинаково для фото и для PDF. На лицевой стороне помещается до 10 долек, остальные уходят назад." = "When a wheel has a back, its centre shows “↻ N more”. To turn the wheel over, scroll the mouse wheel over it or press Tab while holding the file; without a file, click the centre. A slice's side applies to all files: PNG, for one, sits on the same side for photos and for PDF. The face holds up to 10 slices; the rest go to the back.";
 "Жанр" = "Genre";
 "Жирный" = "Bold";
@@ -552,6 +553,7 @@
 "Так будет выглядеть этот кадр. Кадр сбросится при перемотке." = "This is how the frame will look. It resets when you move the playhead.";
 "Тактильный отклик трекпада" = "Trackpad haptic feedback";
 "Тащите файл и нажмите %@" = "Drag a file and press %@";
+"Теги роликов MOV" = "Tags of MOV clips";
 "Текст" = "Text";
 "Текст на этом кадре не найден." = "No text found in this frame.";
 "Текст не найден" = "No text found";

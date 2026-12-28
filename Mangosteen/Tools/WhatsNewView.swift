@@ -11,11 +11,13 @@ enum WhatsNew {
     }
 
     /// The release these slides describe; they are shown once to people updating from an older version.
-    static let version = "0.10.8"
+    static let version = "0.10.9"
     static let seenKey = "whatsNewSeenVersion"
 
     static var slides: [Slide] {
         [
+            Slide(symbol: "tag", title: String(localized: "Теги роликов MOV"),
+                  text: String(localized: "Если вы меняли теги ролика MOV в версии 0.10.7, при новой правке он сохранит место съёмки, комментарий и остальные теги.")),
             Slide(symbol: "c.circle", title: String(localized: "Водяной знак"),
                   text: String(localized: "Текст, логотип или всё вместе на фото и видео: один знак в нужном месте или мозаика на весь кадр. На видео знак может двигаться: отскакивать от краёв, падать дождём, идти по кругу или по спирали.")),
             Slide(symbol: "book", title: String(localized: "Электронные книги"),

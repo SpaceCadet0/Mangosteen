@@ -170,6 +170,7 @@
 "Другой цвет" = "Otro color";
 "Дублировать" = "Duplicar";
 "Если в папку нельзя записывать, например это образ диска, результат сохраняется в «Загрузки». Оригинал никогда не меняется." = "Si no se puede escribir en la carpeta, por ejemplo una imagen de disco, el resultado se guarda en Descargas. El original nunca cambia.";
+"Если вы меняли теги ролика MOV в версии 0.10.7, при новой правке он сохранит место съёмки, комментарий и остальные теги." = "Si cambiaste las etiquetas de un vídeo MOV en la versión 0.10.7, ahora conserva el lugar, el comentario y las demás etiquetas al volver a editarlo.";
 "Если у колеса есть обратная сторона, в его центре видно «↻ ещё N». Чтобы перевернуть колесо, прокрутите над ним колёсико мыши или нажмите Tab, пока держите файл; без файла можно щёлкнуть по центру. Сторона дольки общая для всех файлов: например, PNG стоит одинаково для фото и для PDF. На лицевой стороне помещается до 10 долек, остальные уходят назад." = "Si una rueda tiene reverso, en su centro se ve «↻ N más». Para darle la vuelta, desplaza la rueda del ratón sobre ella o pulsa Tab mientras sostienes el archivo; sin archivo, haz clic en el centro. La cara de cada sector vale para todos los archivos: PNG, por ejemplo, está en la misma cara para fotos y para PDF. En el anverso caben hasta 10 sectores; el resto pasa al reverso.";
 "Жанр" = "Género";
 "Жирный" = "Negrita";
@@ -552,6 +553,7 @@
 "Так будет выглядеть этот кадр. Кадр сбросится при перемотке." = "Así se verá este fotograma. Se restablece al mover el cursor.";
 "Тактильный отклик трекпада" = "Respuesta háptica del trackpad";
 "Тащите файл и нажмите %@" = "Arrastra un archivo y pulsa %@";
+"Теги роликов MOV" = "Etiquetas de vídeos MOV";
 "Текст" = "Texto";
 "Текст на этом кадре не найден." = "No se encontró texto en este fotograma.";
 "Текст не найден" = "No se encontró texto";

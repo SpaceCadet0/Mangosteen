@@ -1538,6 +1538,15 @@
   "zh-Hans": "如果文件夹无法写入（例如磁盘映像），结果会存储到“下载”。原文件永远不会被更改。",
   "ja": "フォルダに書き込めない場合（ディスクイメージなど）、結果は「ダウンロード」に保存されます。元のファイルは変更されません。"
  },
+ "Если вы меняли теги ролика MOV в версии 0.10.7, при новой правке он сохранит место съёмки, комментарий и остальные теги.": {
+  "en": "If you changed the tags of a MOV clip in version 0.10.7, it now keeps its place, comment and other tags when you edit it again.",
+  "es": "Si cambiaste las etiquetas de un vídeo MOV en la versión 0.10.7, ahora conserva el lugar, el comentario y las demás etiquetas al volver a editarlo.",
+  "de": "Wenn du die Tags eines MOV-Videos in Version 0.10.7 geändert hast, behält es beim erneuten Bearbeiten jetzt Ort, Kommentar und die übrigen Tags.",
+  "fr": "Si vous avez modifié les tags d’une vidéo MOV dans la version 0.10.7, elle garde désormais son lieu, son commentaire et ses autres tags lors d’une nouvelle modification.",
+  "pt-BR": "Se você alterou as tags de um vídeo MOV na versão 0.10.7, ele agora mantém o local, o comentário e as outras tags ao ser editado de novo.",
+  "zh-Hans": "如果您在 0.10.7 版本中修改过 MOV 视频的标签，现在再次编辑时会保留拍摄地点、备注和其他标签。",
+  "ja": "バージョン 0.10.7 で MOV 動画のタグを変更した場合も、再び編集したときに撮影場所、コメント、その他のタグが保たれるようになりました。"
+ },
  "Если у колеса есть обратная сторона, в его центре видно «↻ ещё N». Чтобы перевернуть колесо, прокрутите над ним колёсико мыши или нажмите Tab, пока держите файл; без файла можно щёлкнуть по центру. Сторона дольки общая для всех файлов: например, PNG стоит одинаково для фото и для PDF. На лицевой стороне помещается до 10 долек, остальные уходят назад.": {
   "en": "When a wheel has a back, its centre shows “↻ N more”. To turn the wheel over, scroll the mouse wheel over it or press Tab while holding the file; without a file, click the centre. A slice's side applies to all files: PNG, for one, sits on the same side for photos and for PDF. The face holds up to 10 slices; the rest go to the back.",
   "es": "Si una rueda tiene reverso, en su centro se ve «↻ N más». Para darle la vuelta, desplaza la rueda del ratón sobre ella o pulsa Tab mientras sostienes el archivo; sin archivo, haz clic en el centro. La cara de cada sector vale para todos los archivos: PNG, por ejemplo, está en la misma cara para fotos y para PDF. En el anverso caben hasta 10 sectores; el resto pasa al reverso.",
@@ -4975,6 +4984,15 @@
   "pt-BR": "Arraste um arquivo e pressione %@",
   "zh-Hans": "拖移文件并按下 %@",
   "ja": "ファイルをドラッグして %@ を押します"
+ },
+ "Теги роликов MOV": {
+  "en": "Tags of MOV clips",
+  "es": "Etiquetas de vídeos MOV",
+  "de": "Tags von MOV-Videos",
+  "fr": "Tags des vidéos MOV",
+  "pt-BR": "Tags de vídeos MOV",
+  "zh-Hans": "MOV 视频的标签",
+  "ja": "MOV 動画のタグ"
  },
  "Текст": {
   "en": "Text",
