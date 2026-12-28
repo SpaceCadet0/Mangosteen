@@ -99,6 +99,55 @@ final class MoreFormatsTests: XCTestCase {
         XCTAssertNil(try? FileManager.default.contentsOfDirectory(atPath: unpacked.path).first { $0.hasPrefix(".") })
     }
 
+    /// A typical installer image has a link to /Applications: it stays a link, what it points at is not copied.
+    func testALinkInADiskImageStaysALink() throws {
+        let outside = folder.appendingPathComponent("Outside")
+        let content = folder.appendingPathComponent("Payload")
+        for directory in [outside, content] {
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        }
+        try "чужое".write(to: outside.appendingPathComponent("secret.txt"), atomically: true, encoding: .utf8)
+        try "внутри".write(to: content.appendingPathComponent("readme.txt"), atomically: true, encoding: .utf8)
+        try FileManager.default.createSymbolicLink(at: content.appendingPathComponent("Link"), withDestinationURL: outside)
+        let image = folder.appendingPathComponent("Linked.dmg")
+        try ExternalTool.run("/usr/bin/hdiutil", ["create", "-quiet", "-srcfolder", content.path, "-format", "UDZO",
+                                                  "-volname", "Linked", image.path])
+
+        let unpacked = try ArchiveConverter.extractNextToArchive(image)
+        XCTAssertEqual(try FileManager.default.destinationOfSymbolicLink(atPath: unpacked.appendingPathComponent("Link").path),
+                       outside.path)
+        XCTAssertEqual(try String(contentsOf: unpacked.appendingPathComponent("readme.txt"), encoding: .utf8), "внутри")
+
+        let zip = try XCTUnwrap(Converter.convert(image, to: .zip, options: ConversionOptions()))
+        let names = try ExternalTool.run("/usr/bin/zipinfo", ["-1", zip.path])
+        XCTAssertTrue(names.contains("Link"), names)
+        XCTAssertFalse(names.contains("secret.txt"), names)
+    }
+
+    /// On a case-sensitive image "a" can be a link and "A" a folder; on the Mac's disk they are the same name, so
+    /// the folder must not be written through the link.
+    func testALinkInADiskImageCannotRedirectAnotherItem() throws {
+        let outside = folder.appendingPathComponent("Outside")
+        let mount = folder.appendingPathComponent("Mount")
+        for directory in [outside, mount] {
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        }
+        let image = folder.appendingPathComponent("Case.dmg")
+        try ExternalTool.run("/usr/bin/hdiutil", ["create", "-quiet", "-size", "10m", "-fs", "Case-sensitive APFS",
+                                                  "-volname", "Case", image.path])
+        try ExternalTool.run("/usr/bin/hdiutil", ["attach", "-quiet", "-nobrowse", "-mountpoint", mount.path, image.path])
+        do {
+            defer { _ = try? ExternalTool.run("/usr/bin/hdiutil", ["detach", "-quiet", "-force", mount.path]) }
+            try FileManager.default.createSymbolicLink(at: mount.appendingPathComponent("a"), withDestinationURL: outside)
+            let real = mount.appendingPathComponent("A")
+            try FileManager.default.createDirectory(at: real, withIntermediateDirectories: false)
+            try "файл".write(to: real.appendingPathComponent("top.txt"), atomically: false, encoding: .utf8)
+        }
+        let unpacked = try ArchiveConverter.extractNextToArchive(image)
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: outside.path), [])
+        XCTAssertEqual(try String(contentsOf: unpacked.appendingPathComponent("A/top.txt"), encoding: .utf8), "файл")
+    }
+
     func testAFaviconSetIsPackedForTheWeb() throws {
         // A wide picture on a transparent background.
         let context = CGContext(data: nil, width: 300, height: 200, bitsPerComponent: 8, bytesPerRow: 0,

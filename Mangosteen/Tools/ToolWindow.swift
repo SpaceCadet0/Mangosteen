@@ -6,6 +6,7 @@ final class ToolWindow: NSObject, NSWindowDelegate {
     private static var openWindows: [ToolWindow] = []
 
     private var window: NSWindow?
+    private var files: [URL] = []
 
     /// Open tool windows, oldest first (minimised ones included).
     static var windows: [NSWindow] { openWindows.compactMap(\.window) }
@@ -15,6 +16,7 @@ final class ToolWindow: NSObject, NSWindowDelegate {
     static func present<Content: View>(title: String, files: [URL] = [],
                                        @ViewBuilder content: (_ close: @escaping () -> Void) -> Content) {
         let controller = ToolWindow()
+        controller.files = files
         let view = content { [weak controller] in controller?.window?.close() }
         let hosting = NSHostingController(rootView: view.tint(Brand.color))
         let window = NSWindow(contentViewController: hosting)
@@ -56,6 +58,8 @@ final class ToolWindow: NSObject, NSWindowDelegate {
 
     func windowWillClose(_ notification: Notification) {
         window?.delegate = nil
+        // A job started here has already claimed its browser pictures; closed without one, they simply stay.
+        WebImageDrop.claimOriginals(among: files)
         Self.openWindows.removeAll { $0 === self }
         AppPresence.windowClosed()
     }

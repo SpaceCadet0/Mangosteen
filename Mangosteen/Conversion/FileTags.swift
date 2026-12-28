@@ -1,8 +1,8 @@
-import Foundation
+import AVFoundation
 import PDFKit
 
 /// Tags of video, audio and PDF files: title, artist and the like. Media tags are written by ffmpeg copying the
-/// streams as they are, so nothing is re-encoded; PDF properties by PDFKit. Results are new files,
+/// streams as they are (in QuickTime files by AVFoundation), so nothing is re-encoded; PDF properties by PDFKit. Results are new files,
 /// "<name> (метаданные).<ext>"; the original stays as it was.
 enum FileTags {
     enum Field: String, CaseIterable, Identifiable {
@@ -33,6 +33,31 @@ enum FileTags {
             case .subject: .subjectAttribute
             case .keywords: .keywordsAttribute
             default: nil
+            }
+        }
+
+        /// The names ffprobe gives the field, best first. Clips from an iPhone use the "com.apple.quicktime" ones.
+        var probeKeys: [String] {
+            let apple = "com.apple.quicktime."
+            return switch self {
+            case .title: [apple + "title", "title"]
+            case .artist: [apple + "artist", apple + "author", "artist"]
+            case .date: [apple + "year", "date", "year", apple + "creationdate", "creation_time"]
+            case .comment: [apple + "comment", "comment", apple + "description", "description"]
+            default: [rawValue]
+            }
+        }
+
+        /// Every place a QuickTime file may keep the field; the first is the one written.
+        var quickTimeIdentifiers: [AVMetadataIdentifier] {
+            switch self {
+            case .title: [.quickTimeMetadataTitle, .quickTimeUserDataFullName]
+            case .artist: [.quickTimeMetadataArtist, .quickTimeMetadataAuthor, .quickTimeUserDataArtist, .quickTimeUserDataAuthor]
+            // The creation date is what Apple apps show; none of them looks at the year.
+            case .date: [.quickTimeMetadataCreationDate, .quickTimeMetadataYear, .quickTimeUserDataCreationDate]
+            case .comment: [.quickTimeMetadataComment, .quickTimeMetadataDescription, .quickTimeUserDataComment,
+                            .quickTimeUserDataDescription]
+            default: []
             }
         }
     }
@@ -71,8 +96,7 @@ enum FileTags {
         let lowered = Dictionary(tags.map { ($0.key.lowercased(), $0.value) }, uniquingKeysWith: { first, _ in first })
         var result: [Field: String] = [:]
         for field in fields(for: format) {
-            let keys = field == .date ? ["date", "year", "creation_time"] : field == .comment ? ["comment", "description"] : [field.rawValue]
-            if let value = keys.lazy.compactMap({ lowered[$0] }).first(where: { !$0.isEmpty }) {
+            if let value = field.probeKeys.lazy.compactMap({ lowered[$0] }).first(where: { !$0.isEmpty }) {
                 result[field] = field == .date && value.count > 10 ? String(value.prefix(10)) : value
             }
         }
@@ -107,9 +131,17 @@ enum FileTags {
                 guard document.write(to: output) else { throw PDFToolError.writeFailed }
             }
         }
+        if format == .mov, !removeAll {
+            return try OutputNaming.writeAtomically(directory: input.deletingLastPathComponent(), baseName: baseName,
+                                                    pathExtension: input.pathExtension.lowercased()) { output in
+                try writeQuickTime(input, changes: changes, to: output, cancellation: cancellation)
+                progress?(1)
+            }
+        }
+        // No "-movflags use_metadata_tags": tags written that way are read back by ffmpeg but by no Apple app.
         var arguments = ["-map", "0", "-c", "copy", "-map_metadata", removeAll ? "-1" : "0"]
-        // MP4 and MOV store tags in a way ffmpeg only writes with this flag.
-        if [.mp4, .mov, .m4a, .m4v].contains(format) { arguments += ["-movflags", "use_metadata_tags"] }
+        // Data tracks can hold the place too (an iPhone's or a GoPro's timed metadata).
+        if removeAll { arguments += ["-map", "-0:d?"] }
         for (field, value) in changes.sorted(by: { $0.key.rawValue < $1.key.rawValue }) {
             arguments += ["-metadata", "\(field.rawValue)=\(value)"]
         }
@@ -119,6 +151,65 @@ enum FileTags {
             // Not MediaConverter.run: it appends "-map_metadata 0", which would undo "remove all".
             try MediaConverter.runFFmpeg(["-i", input.path] + arguments, output: output, duration: duration,
                                          progress: progress, cancellation: cancellation)
+        }
+    }
+    /// Changes the tags of a QuickTime file in a copy of it. ffmpeg would drop what an iPhone writes (place, camera,
+    /// date of shooting) or store it where no Apple app looks; AVFoundation rewrites only the header, and the
+    /// pictures and sound stay byte for byte.
+    private static func writeQuickTime(_ input: URL, changes: [Field: String], to output: URL,
+                                       cancellation: CancellationToken?) throws {
+        try cancellation?.throwIfCancelled()
+        let fileManager = FileManager.default
+        try fileManager.copyItem(at: input, to: output)
+        // The copy of a locked or read-only original must still be writable.
+        try fileManager.setAttributes([.immutable: false], ofItemAtPath: output.path)
+        try fileManager.setAttributes([.posixPermissions: 0o644], ofItemAtPath: output.path)
+
+        try cancellation?.throwIfCancelled()
+        let movie = try AVMutableMovie(url: output, options: nil)
+        let replaced = Set(changes.keys.flatMap(\.quickTimeIdentifiers))
+        var items = movie.metadata.filter { $0.identifier.map(replaced.contains) != true }
+        for (field, value) in changes where !value.isEmpty {
+            guard let identifier = field.quickTimeIdentifiers.first else { continue }
+            let item = AVMutableMetadataItem()
+            item.identifier = identifier
+            item.value = value as NSString
+            item.dataType = kCMMetadataBaseDataType_UTF8 as String
+            items.append(item)
+        }
+        movie.metadata = items
+        try movie.writeHeader(to: output, fileType: .mov, options: .addMovieHeaderToDestination)
+        try eraseFreeSpace(output)
+    }
+
+    /// Fills the unused blocks of a QuickTime file with zeros: the old header, with the old tags in it, is only
+    /// marked as free when the new one is written.
+    private static func eraseFreeSpace(_ url: URL) throws {
+        let file = try FileHandle(forUpdating: url)
+        defer { try? file.close() }
+        let end = try file.seekToEnd()
+        var offset: UInt64 = 0
+        while offset + 8 <= end {
+            try file.seek(toOffset: offset)
+            guard let header = try file.read(upToCount: 16), header.count >= 8 else { return }
+            let bytes = [UInt8](header)
+            func number(_ range: Range<Int>) -> UInt64 { bytes[range].reduce(0) { $0 << 8 | UInt64($1) } }
+            var size = number(0..<4)
+            var headerSize: UInt64 = 8
+            if size == 1, bytes.count == 16 { size = number(8..<16); headerSize = 16 }
+            // Zero means "to the end of the file".
+            if size == 0 { size = end - offset }
+            guard size >= headerSize, size <= end - offset else { return }
+            if ["free", "skip"].contains(String(decoding: bytes[4..<8], as: UTF8.self)) {
+                try file.seek(toOffset: offset + headerSize)
+                var left = size - headerSize
+                while left > 0 {
+                    let chunk = min(left, 1 << 20)
+                    try file.write(contentsOf: Data(count: Int(chunk)))
+                    left -= chunk
+                }
+            }
+            offset += size
         }
     }
 }

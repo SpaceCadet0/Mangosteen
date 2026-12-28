@@ -118,15 +118,19 @@ struct WebImageDrop: Equatable {
         lock.withLock { _ = savedOriginals.insert(url.standardizedFileURL.path) }
     }
 
-    /// Moves the browser originals among `inputs` to the Trash: they were saved only so a slice could work on them,
-    /// and the result is what was asked for. Other files are never touched. Returns the originals moved.
+    /// The browser originals among `inputs`, forgotten from now on. A job claims them when it starts, so only the
+    /// first job made from the drop can discard them: if it fails, is stopped or never runs, the picture is an
+    /// ordinary file and stays. Claiming without discarding simply keeps the pictures.
     @discardableResult
-    static func discardOriginals(of inputs: [URL],
-                                 remove: (URL) throws -> Void = { try FileManager.default.trashItem(at: $0, resultingItemURL: nil) }) -> [URL] {
-        let originals = lock.withLock {
-            inputs.filter { savedOriginals.remove($0.standardizedFileURL.path) != nil }
-        }
-        return originals.filter { (try? remove($0)) != nil }
+    static func claimOriginals(among inputs: [URL]) -> [URL] {
+        lock.withLock { inputs.filter { savedOriginals.remove($0.standardizedFileURL.path) != nil } }
+    }
+
+    /// Moves the claimed `originals` that a result was made from (`usedBy`) to the Trash: they were saved only so a
+    /// slice could work on them, and the result is what was asked for.
+    static func discard(_ originals: [URL], usedBy succeeded: [URL],
+                        remove: (URL) throws -> Void = { try FileManager.default.trashItem(at: $0, resultingItemURL: nil) }) {
+        for original in originals where succeeded.contains(original) { try? remove(original) }
     }
 
     static var downloads: URL {

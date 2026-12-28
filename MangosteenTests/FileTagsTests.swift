@@ -1,3 +1,4 @@
+import AVFoundation
 import PDFKit
 import XCTest
 
@@ -46,6 +47,146 @@ final class FileTagsTests: XCTestCase {
         XCTAssertEqual(tags[.date], "2026")
         XCTAssertEqual(tags[.comment], "Море")
         XCTAssertEqual(FileTags.fields(for: .mp4), [.title, .artist, .date, .comment])
+    }
+
+    /// What the system (Finder, Music, QuickTime Player, Photos) reads, by identifier. ffprobe also reads tags
+    /// stored in a way no Apple app understands, so `FileTags.read` alone does not prove a file is right.
+    private func systemMetadata(_ url: URL) throws -> [AVMetadataItem] {
+        let done = expectation(description: "metadata")
+        var items: [AVMetadataItem] = []
+        Task {
+            items = (try? await AVURLAsset(url: url).load(.metadata)) ?? []
+            for item in items { _ = try? await item.load(.value) }
+            done.fulfill()
+        }
+        wait(for: [done], timeout: 20)
+        return items
+    }
+
+    private func value(_ key: AVMetadataKey, in items: [AVMetadataItem]) -> String? {
+        items.first { $0.commonKey == key }?.value as? String
+    }
+
+    func testTheSystemSeesTagsOfMP4AndM4A() throws {
+        let video = try media("clip.mp4", ["-f", "lavfi", "-i", "testsrc=size=160x120:duration=1", "-c:v", "libx264",
+                                           "-pix_fmt", "yuv420p", "-metadata", "title=Old", "-metadata", "artist=Someone"])
+        var items = try systemMetadata(FileTags.write(video, changes: [.title: "Отпуск"], removeAll: false))
+        XCTAssertEqual(value(.commonKeyTitle, in: items), "Отпуск")
+        XCTAssertEqual(value(.commonKeyArtist, in: items), "Someone")
+
+        let cover = try media("cover.jpg", ["-f", "lavfi", "-i", "color=red:size=64x64", "-frames:v", "1"])
+        let song = try media("song.m4a", ["-f", "lavfi", "-i", "sine=duration=1", "-i", cover.path, "-map", "0", "-map", "1",
+                                          "-c:a", "aac", "-c:v", "copy", "-disposition:v", "attached_pic",
+                                          "-metadata", "title=Old", "-metadata", "artist=Someone"])
+        items = try systemMetadata(FileTags.write(song, changes: [.title: "Песня"], removeAll: false))
+        XCTAssertEqual(value(.commonKeyTitle, in: items), "Песня")
+        XCTAssertEqual(value(.commonKeyArtist, in: items), "Someone")
+        XCTAssertTrue(items.contains { $0.commonKey == .commonKeyArtwork }, "the cover stays")
+    }
+
+    /// A clip with the metadata an iPhone writes.
+    private func phoneClip() throws -> URL {
+        let plain = try media("plain.mov", ["-f", "lavfi", "-i", "testsrc=size=160x120:duration=1", "-c:v", "libx264",
+                                            "-pix_fmt", "yuv420p"])
+        func item(_ identifier: AVMetadataIdentifier, _ value: String) -> AVMetadataItem {
+            let item = AVMutableMetadataItem()
+            item.identifier = identifier
+            item.value = value as NSString
+            item.dataType = kCMMetadataBaseDataType_UTF8 as String
+            return item
+        }
+        let url = folder.appendingPathComponent("IMG_0001.mov")
+        let session = try XCTUnwrap(AVAssetExportSession(asset: AVURLAsset(url: plain), presetName: AVAssetExportPresetPassthrough))
+        session.outputURL = url
+        session.outputFileType = .mov
+        session.metadata = [
+            item(.quickTimeMetadataLocationISO6709, "+55.7+037.6/"), item(.quickTimeMetadataMake, "Apple"),
+            item(.quickTimeMetadataCreationDate, "2024-01-02T03:04:05+0300"), item(.quickTimeMetadataTitle, "OldPhoneTitle"),
+            item(.quickTimeMetadataComment, "OldPhoneComment"),
+        ]
+        let done = expectation(description: "export")
+        session.exportAsynchronously { done.fulfill() }
+        wait(for: [done], timeout: 20)
+        XCTAssertNil(session.error)
+        return url
+    }
+
+    /// QuickTime Player can play the file and show a frame of it.
+    private func assertTheSystemPlays(_ url: URL, line: UInt = #line) {
+        let done = expectation(description: "frame")
+        var playable = false, image: CGImage?
+        Task {
+            let asset = AVURLAsset(url: url)
+            playable = (try? await asset.load(.isPlayable)) ?? false
+            image = try? await AVAssetImageGenerator(asset: asset).image(at: .zero).image
+            done.fulfill()
+        }
+        wait(for: [done], timeout: 20)
+        XCTAssertTrue(playable, line: line)
+        XCTAssertEqual(image?.width, 160, line: line)
+    }
+
+    func testTheSystemSeesAChangedDateOfAPhoneClip() throws {
+        let output = try FileTags.write(phoneClip(), changes: [.date: "2026"], removeAll: false)
+        XCTAssertEqual(value(.commonKeyCreationDate, in: try systemMetadata(output)), "2026")
+        XCTAssertEqual(try FileTags.read(output)[.date], "2026")
+    }
+
+    func testAPhoneClipKeepsItsPlaceAndDate() throws {
+        let clip = try phoneClip()
+        XCTAssertEqual(try FileTags.read(clip)[.title], "OldPhoneTitle")
+        XCTAssertEqual(try FileTags.read(clip)[.date], "2024-01-02")
+
+        let output = try FileTags.write(clip, changes: [.title: "Море", .comment: ""], removeAll: false)
+        let items = try systemMetadata(output)
+        XCTAssertEqual(value(.commonKeyTitle, in: items), "Море")
+        XCTAssertEqual(value(.commonKeyLocation, in: items), "+55.7+037.6/")
+        XCTAssertEqual(value(.commonKeyMake, in: items), "Apple")
+        XCTAssertEqual(value(.commonKeyCreationDate, in: items), "2024-01-02T03:04:05+0300")
+        let tags = try FileTags.read(output)
+        XCTAssertEqual(tags[.title], "Море")
+        XCTAssertNil(tags[.comment], "an emptied field is cleared")
+        assertTheSystemPlays(output)
+
+        func streams(_ url: URL) throws -> String {
+            try ExternalTool.run("ffmpeg", ["-v", "error", "-i", url.path, "-map", "0", "-c", "copy", "-f", "md5", "-"])
+        }
+        XCTAssertEqual(try streams(output), try streams(clip), "nothing is re-encoded")
+        // Old values must not linger in the space the old header took.
+        let bytes = try Data(contentsOf: output)
+        XCTAssertNil(bytes.range(of: Data("OldPhoneTitle".utf8)))
+        XCTAssertNil(bytes.range(of: Data("OldPhoneComment".utf8)))
+    }
+
+    func testRemovingEverythingLeavesNoTraceInAPhoneClip() throws {
+        let output = try FileTags.write(phoneClip(), changes: [.title: "Новое"], removeAll: true)
+        let items = try systemMetadata(output)
+        XCTAssertEqual(value(.commonKeyTitle, in: items), "Новое")
+        XCTAssertNil(value(.commonKeyLocation, in: items))
+        let bytes = try Data(contentsOf: output)
+        for old in ["+55.7", "OldPhoneTitle", "2024-01-02T03"] {
+            XCTAssertNil(bytes.range(of: Data(old.utf8)), old)
+        }
+    }
+
+    /// A header at the front of the file moves to its end when it grows, leaving the old one behind.
+    func testTagsOfAMOVWithItsHeaderFirst() throws {
+        let clip = try media("web.mov", ["-f", "lavfi", "-i", "testsrc=size=160x120:duration=1", "-c:v", "libx264",
+                                         "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-metadata", "title=OldFrontTitle",
+                                         "-metadata", "artist=Someone", "-metadata", "comment=OldNote"])
+        let output = try FileTags.write(clip, changes: [.title: "Новое", .comment: "", .date: "2026"], removeAll: false)
+        let tags = try FileTags.read(output)
+        XCTAssertEqual(tags[.title], "Новое")
+        XCTAssertEqual(tags[.artist], "Someone")
+        XCTAssertEqual(tags[.date], "2026")
+        XCTAssertNil(tags[.comment])
+        let items = try systemMetadata(output)
+        XCTAssertEqual(value(.commonKeyTitle, in: items), "Новое")
+        XCTAssertEqual(value(.commonKeyCreationDate, in: items), "2026")
+        assertTheSystemPlays(output)
+        XCTAssertNil(try Data(contentsOf: output).range(of: Data("OldFrontTitle".utf8)))
+        XCTAssertEqual(try FileTags.read(clip)[.title], "OldFrontTitle", "the original is not changed")
+        XCTAssertEqual(try MediaTools.frame(output, at: 0.5).width, 160)
     }
 
     func testPDFProperties() throws {

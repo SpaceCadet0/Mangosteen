@@ -17,10 +17,13 @@ enum VideoRedactor {
         var current = "[0:v]"
         for (index, region) in regions.enumerated() {
             let pixels = ImageCropper.pixelRect(region.rect, imageSize: frameSize)
+            guard !pixels.isEmpty else { continue }
+            // Even steps, rounded outwards: the box may cover a pixel more than was marked, never less. In a frame
+            // of odd size it may reach a pixel past the edge.
             let x = Int(pixels.minX) / 2 * 2
             let y = Int(pixels.minY) / 2 * 2
-            let width = max(Int(pixels.width) / 2 * 2, 2)
-            let height = max(Int(pixels.height) / 2 * 2, 2)
+            let width = (Int(pixels.maxX) + 1) / 2 * 2 - x
+            let height = (Int(pixels.maxY) + 1) / 2 * 2 - y
             let enable = "between(t,\(String(format: "%.3f", region.start)),\(String(format: "%.3f", region.end)))"
             let output = "[v\(index)]"
             switch style {
@@ -29,7 +32,12 @@ enum VideoRedactor {
             case .blur, .pixelate:
                 // Pixelating first destroys the detail, so even the blur cannot be undone.
                 let block = max(max(width, height) / 10, 4)
-                var effect = "crop=\(width):\(height):\(x):\(y),scale=\(max(width / block, 2)):\(max(height / block, 2)),"
+                // Only what lies inside the frame can be cut out; it is then stretched over the whole box.
+                let cutWidth = max(min(width, (Int(frameSize.width) - x) / 2 * 2), 2)
+                let cutHeight = max(min(height, (Int(frameSize.height) - y) / 2 * 2), 2)
+                let cutX = min(x, max(Int(frameSize.width) - cutWidth, 0) / 2 * 2)
+                let cutY = min(y, max(Int(frameSize.height) - cutHeight, 0) / 2 * 2)
+                var effect = "crop=\(cutWidth):\(cutHeight):\(cutX):\(cutY),scale=\(max(width / block, 2)):\(max(height / block, 2)),"
                     + "scale=\(width):\(height):flags=neighbor"
                 if style == .blur { effect += ",gblur=sigma=\(Double(block) * 0.9)" }
                 chains.append("\(current)split[main\(index)][part\(index)]")
@@ -58,7 +66,11 @@ enum VideoRedactor {
         return CGSize(width: frame.width, height: frame.height)
     }
 
-    /// Writes `<name> (скрыто).<ext>`; the sound is copied unchanged.
+    /// Tags (the place and date of shooting among them) and chapter names are left out, as in hidden photos.
+    private static let noMetadata = ["-map_metadata", "-1", "-map_chapters", "-1",
+                                     "-metadata:s", "creation_time=", "-metadata:s", "title="]
+
+    /// Writes `<name> (скрыто).<ext>` without metadata; the sound is copied unchanged.
     static func redact(_ input: URL, regions: [Region], style: RedactionStyle, color: RGBAColor,
                        progress: ((Double) -> Void)? = nil, cancellation: CancellationToken? = nil) throws -> URL {
         guard let source = FileFormat.detect(input), source.category == .video else { throw MediaError.noVideo(input) }
@@ -69,7 +81,7 @@ enum VideoRedactor {
         // The sound is copied when the output container takes it (an AMR track in a 3GP cannot go into MP4).
         let audio = MediaTools.canCopyStreams(from: source, to: format) ? ["-c:a", "copy"] : AudioTools.audioCodecArguments(forVideo: format)
         var arguments = ["-i", input.path, "-filter_complex", graph, "-map", "[v]", "-map", "0:a?"]
-            + videoCodecArguments(for: format) + audio
+            + videoCodecArguments(for: format) + audio + noMetadata
         if format == .mp4 { arguments += ["-movflags", "+faststart"] }
         return try OutputNaming.writeAtomically(
             directory: input.deletingLastPathComponent(),

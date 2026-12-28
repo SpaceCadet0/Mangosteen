@@ -38,6 +38,8 @@ final class ConversionService {
     /// cancellation token wired to the progress panel's Stop button.
     func runEach(_ title: String, inputs: [URL], maxConcurrent: Int?,
                  work: @escaping (URL, @escaping (Double) -> Void, CancellationToken) throws -> URL?) {
+        // Before anything can stop the job, so a picture from a browser is never left for a later job to discard.
+        let browserOriginals = WebImageDrop.claimOriginals(among: inputs)
         guard chooseDestination(for: inputs) else { return }
         let policy = OutputLocation.policy
         let cancellation = CancellationToken()
@@ -77,7 +79,7 @@ final class ConversionService {
                 DispatchQueue.main.async { ProgressHUD.shared.step(job, item: index) }
             }
             // A picture saved from a browser only for this job goes to the Trash once its result exists.
-            WebImageDrop.discardOriginals(of: succeeded)
+            WebImageDrop.discard(browserOriginals, usedBy: succeeded)
             DispatchQueue.main.async {
                 ProgressHUD.shared.end(job)
                 Feedback.finished(title, outputs: outputs, failures: failures)
@@ -104,6 +106,8 @@ final class ConversionService {
 
     /// Runs one job that consumes all inputs at once (merge, collage…).
     func runBatch(_ title: String, inputs: [URL], work: @escaping ([URL]) throws -> [URL]) {
+        // Before anything can stop the job, so a picture from a browser is never left for a later job to discard.
+        let browserOriginals = WebImageDrop.claimOriginals(among: inputs)
         guard chooseDestination(for: inputs) else { return }
         let policy = OutputLocation.policy
         let job = ProgressHUD.shared.begin(title, total: 1)
@@ -113,7 +117,7 @@ final class ConversionService {
             if case .success(let outputs) = result, let first = inputs.first {
                 outputs.forEach { OutputLocation.keepDates(of: first, on: $0, policy: policy) }
             }
-            if case .success(let outputs) = result, !outputs.isEmpty { WebImageDrop.discardOriginals(of: inputs) }
+            if case .success(let outputs) = result, !outputs.isEmpty { WebImageDrop.discard(browserOriginals, usedBy: inputs) }
             DispatchQueue.main.async {
                 ProgressHUD.shared.end(job)
                 switch result {

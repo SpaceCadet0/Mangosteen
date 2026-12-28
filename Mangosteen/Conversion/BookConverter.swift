@@ -469,8 +469,9 @@ enum BookConverter {
     // MARK: - Helpers
 
     static func xml(_ data: Data, html: Bool = false) throws -> XMLDocument {
-        if !html, let document = try? XMLDocument(data: data, options: []) { return document }
-        return try XMLDocument(data: data, options: [.documentTidyHTML])
+        // Never load external entities: a book could otherwise pull any file on this Mac into the result.
+        if !html, let document = try? XMLDocument(data: data, options: [.nodeLoadExternalEntitiesNever]) { return document }
+        return try XMLDocument(data: data, options: [.documentTidyHTML, .nodeLoadExternalEntitiesNever])
     }
 
     private static func first(_ document: XMLDocument, _ xpath: String) throws -> XMLElement? {

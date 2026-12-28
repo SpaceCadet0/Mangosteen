@@ -51,6 +51,71 @@ final class VideoRedactorTests: XCTestCase {
         XCTAssertEqual(Int(try centreRed(output, at: 0.5)), Int(before), accuracy: 25)
     }
 
+    /// Green channel of a pixel of the frame at one second.
+    private func green(_ url: URL, x: Int, y: Int) throws -> UInt8 {
+        let image = try MediaTools.frame(url, at: 1)
+        let context = CGContext(data: nil, width: image.width, height: image.height, bitsPerComponent: 8,
+                                bytesPerRow: image.width * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+        context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+        return context.data!.assumingMemoryBound(to: UInt8.self)[(y * image.width + x) * 4 + 1]
+    }
+
+    private func whiteClip(_ name: String, size: String, _ arguments: [String] = []) throws -> URL {
+        let url = directory.appendingPathComponent(name)
+        try ExternalTool.run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi",
+                                        "-i", "color=white:size=\(size):rate=10:duration=2", "-c:v", "libx264", "-crf", "1",
+                                        "-pix_fmt", "yuv420p"] + arguments + [url.path])
+        return url
+    }
+
+    /// Frames are processed in even steps; the hidden box may grow by a pixel, never shrink.
+    func testARegionWithOddEdgesIsHiddenCompletely() throws {
+        let input = try whiteClip("odd edges.mp4", size: "320x240")
+        let region = VideoRedactor.Region(rect: CGRect(x: 65.0 / 320, y: 37.0 / 240, width: 101.0 / 320, height: 71.0 / 240),
+                                          start: 0, end: 2)
+        let output = try VideoRedactor.redact(input, regions: [region], style: .solid, color: RGBAColor(red: 0, green: 0, blue: 0))
+        for (x, y) in [(65, 37), (165, 37), (65, 107), (165, 107)] {
+            XCTAssertLessThan(try green(output, x: x, y: y), 60, "\(x), \(y)")
+        }
+        XCTAssertGreaterThan(try green(output, x: 170, y: 112), 200, "the rest stays")
+        XCTAssertGreaterThan(try green(output, x: 60, y: 32), 200, "the rest stays")
+    }
+
+    /// Every other column black and white: blurred or pixelated they average to grey.
+    func testBlurAndPixelateReachOddEdges() throws {
+        let stripes = ["-vf", "geq=lum='if(mod(X,2),255,0)':cb=128:cr=128"]
+        let even = try whiteClip("stripes.mp4", size: "320x240", stripes)
+        let odd = try whiteClip("stripes.webm", size: "161x121", stripes + ["-c:v", "libvpx-vp9", "-b:v", "0"])
+        XCTAssertEqual(try VideoRedactor.frameSize(odd), CGSize(width: 161, height: 121))
+        let inside = CGRect(x: 65.0 / 320, y: 37.0 / 240, width: 101.0 / 320, height: 71.0 / 240)
+        let corner = CGRect(x: 0.5, y: 0.5, width: 0.5, height: 0.5)
+        for style in [RedactionStyle.blur, .pixelate] {
+            for (input, rect, points) in [(even, inside, [(65, 37), (165, 107)]), (odd, corner, [(81, 61), (160, 120)])] {
+                let region = VideoRedactor.Region(rect: rect, start: 0, end: 2)
+                let output = try VideoRedactor.redact(input, regions: [region], style: style, color: .white)
+                for (x, y) in points {
+                    XCTAssertTrue((60...200).contains(try green(output, x: x, y: y)), "\(style) \(x), \(y)")
+                }
+                XCTAssertGreaterThan(try green(output, x: 21, y: 21), 200, "the rest stays")
+            }
+        }
+        let region = VideoRedactor.Region(rect: corner, start: 0, end: 2)
+        let solid = try VideoRedactor.redact(odd, regions: [region], style: .solid, color: RGBAColor(red: 0, green: 1, blue: 0))
+        XCTAssertGreaterThan(try green(solid, x: 160, y: 120), 200)
+    }
+
+    func testAHiddenVideoCarriesNoMetadata() throws {
+        let input = try whiteClip("place.mp4", size: "160x120", ["-metadata", "location=+55.7+037.6/", "-metadata", "title=Secret",
+                                                                "-metadata", "artist=Someone"])
+        let probe = ["-v", "error", "-show_entries", "format_tags", "-of", "json"]
+        XCTAssertTrue(try ExternalTool.run("ffprobe", probe + [input.path]).contains("+55.7"))
+        let region = VideoRedactor.Region(rect: CGRect(x: 0, y: 0, width: 0.5, height: 0.5), start: 0, end: 2)
+        let output = try VideoRedactor.redact(input, regions: [region], style: .solid, color: RGBAColor(red: 0, green: 0, blue: 0))
+        let tags = try ExternalTool.run("ffprobe", probe + [output.path])
+        for secret in ["+55.7", "Secret", "Someone"] { XCTAssertFalse(tags.contains(secret), tags) }
+    }
+
     func testBlurAndPixelateAndPreview() throws {
         let input = try makeVideo()
         let regions = [

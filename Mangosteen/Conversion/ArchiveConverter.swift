@@ -35,6 +35,11 @@ enum ArchiveConverter {
         let items = try FileManager.default.contentsOfDirectory(at: workspace, includingPropertiesForKeys: nil)
             .filter { $0.lastPathComponent != "__MACOSX" }
         guard !items.isEmpty else { throw ConversionError.unreadable(archive) }
+        if target == .zip, items.count == 1, isLink(items[0]) {
+            // ditto follows a link it is given as the source, but keeps one found inside a folder.
+            try ExternalTool.run("ditto", ["-c", "-k", "--sequesterRsrc", workspace.path, output.path])
+            return
+        }
         try pack(items: items, as: target, to: output)
     }
 
@@ -103,9 +108,22 @@ enum ArchiveConverter {
         let items = try FileManager.default.contentsOfDirectory(at: mountPoint, includingPropertiesForKeys: nil)
             // Volume housekeeping that Finder hides.
             .filter { ![".Trashes", ".fseventsd", ".Spotlight-V100", ".DS_Store", ".VolumeIcon.icns"].contains($0.lastPathComponent) }
-        for item in items {
-            try ExternalTool.run("/usr/bin/ditto", [item.path, folder.appendingPathComponent(item.lastPathComponent).path])
+        // Links stay links: ditto would copy what they point at, and installer images usually have one to
+        // /Applications. They come last and nothing is written over a name already taken: on a case-sensitive image
+        // "a" may be a link and "A" a folder, and the folder's files must not land where the link points.
+        for item in items.filter({ !isLink($0) }) + items.filter(isLink) {
+            let destination = OutputNaming.uniqueURL(in: folder, baseName: item.lastPathComponent, pathExtension: "")
+            if isLink(item) {
+                try FileManager.default.createSymbolicLink(
+                    atPath: destination.path, withDestinationPath: FileManager.default.destinationOfSymbolicLink(atPath: item.path))
+            } else {
+                try ExternalTool.run("/usr/bin/ditto", [item.path, destination.path])
+            }
         }
+    }
+
+    private static func isLink(_ url: URL) -> Bool {
+        (try? FileManager.default.attributesOfItem(atPath: url.path)[.type] as? FileAttributeType) == .typeSymbolicLink
     }
 
     /// Decompresses a single gzipped file into `output`, streaming, so a large one never sits in memory.

@@ -57,10 +57,27 @@ final class WebImageDropTests: XCTestCase {
 
         var removed: [URL] = []
         let remove: (URL) throws -> Void = { removed.append($0); try FileManager.default.removeItem(at: $0) }
-        XCTAssertEqual(WebImageDrop.discardOriginals(of: [users, original], remove: remove), [original])
+        let claimed = WebImageDrop.claimOriginals(among: [users, original])
+        XCTAssertEqual(claimed, [original])
+        WebImageDrop.discard(claimed, usedBy: [users, original], remove: remove)
         XCTAssertEqual(removed, [original])
         XCTAssertTrue(FileManager.default.fileExists(atPath: users.path), "a file the user dropped is never touched")
-        XCTAssertEqual(WebImageDrop.discardOriginals(of: [original], remove: remove), [], "forgotten once discarded")
+    }
+
+    /// A job that failed or was stopped leaves the picture on disk, and no later job takes it away.
+    func testAPictureWhoseJobFailedIsKeptForGood() throws {
+        let original = directory.appendingPathComponent("kept.webp")
+        try Data([1]).write(to: original)
+        WebImageDrop.rememberOriginal(original)
+        var removed: [URL] = []
+
+        let first = WebImageDrop.claimOriginals(among: [original])
+        WebImageDrop.discard(first, usedBy: [], remove: { removed.append($0) })
+        XCTAssertEqual(removed, [], "nothing was made from it")
+        let second = WebImageDrop.claimOriginals(among: [original])
+        XCTAssertEqual(second, [], "the next job does not own it")
+        WebImageDrop.discard(second, usedBy: [original], remove: { removed.append($0) })
+        XCTAssertEqual(removed, [])
     }
 
     func testATIFFRenderingIsSavedAsPNG() throws {

@@ -50,6 +50,46 @@ final class BookConverterTests: XCTestCase {
         XCTAssertEqual(book.cover, "cover.png")
     }
 
+    /// A book must not pull files from the Mac into the result.
+    func testABookCannotReadFilesFromTheDisk() throws {
+        let secret = try write("TOP-SECRET-LINE", "secret.txt")
+        let doctype = "<!DOCTYPE FictionBook [<!ENTITY x SYSTEM \"\(secret.absoluteString)\">]>\n<FictionBook"
+        func attack(_ closing: String) -> String {
+            fictionBook().replacingOccurrences(of: "<FictionBook", with: doctype)
+                .replacingOccurrences(of: "<p>Конец.</p>", with: "<p>Конец. &x;\(closing)")
+        }
+        // The second is not well-formed, so it is read by the forgiving parser.
+        for (index, text) in [attack("</p>"), attack("<br></p>")].enumerated() {
+            let url = try write(text, "trap\(index).fb2")
+            guard let book = try? BookConverter.read(url, as: .fb2) else { continue }
+            XCTAssertFalse(book.chapters.map(\.body).joined().contains("TOP-SECRET"), "variant \(index)")
+        }
+    }
+
+    /// Entities a page declares itself and the usual XHTML ones still work.
+    func testOrdinaryEntitiesStillWork() throws {
+        let own = fictionBook().replacingOccurrences(of: "<FictionBook", with: "<!DOCTYPE FictionBook [<!ENTITY who \"Чехов\">]>\n<FictionBook")
+            .replacingOccurrences(of: "<p>Конец.</p>", with: "<p>Писал &who;.</p>")
+        let book = try BookConverter.read(write(own, "own.fb2"), as: .fb2)
+        XCTAssertTrue(book.chapters[1].body.contains("Писал Чехов."), book.chapters[1].body)
+
+        let page = """
+        <?xml version="1.0" encoding="utf-8"?>
+        <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+        <html xmlns="http://www.w3.org/1999/xhtml"><head><title>Глава</title></head><body><p>Раз&nbsp;два &mdash; три</p></body></html>
+        """
+        let epub = folder.appendingPathComponent("nbsp.epub")
+        try ZipArchive.write([
+            ("mimetype", Data("application/epub+zip".utf8)),
+            ("META-INF/container.xml", Data(#"<container xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="b.opf"/></rootfiles></container>"#.utf8)),
+            ("b.opf", Data(##"<package xmlns="http://www.idpf.org/2007/opf"><metadata/><manifest><item id="c" href="c.xhtml" media-type="application/xhtml+xml"/></manifest><spine><itemref idref="c"/></spine></package>"##.utf8)),
+            ("c.xhtml", Data(page.utf8)),
+        ]).write(to: epub)
+        let text = try BookConverter.read(epub, as: .epub).chapters.map(\.body).joined()
+        XCTAssertTrue(text.contains("Раз"), text)
+        XCTAssertTrue(text.contains("три"), text)
+    }
+
     func testWindows1251AndZippedFictionBooks() throws {
         let cp1251 = try write(fictionBook(encoding: "windows-1251"), "old.fb2", encoding: .windowsCP1251)
         XCTAssertEqual(try BookConverter.read(cp1251, as: .fb2).title, "Рассказы")
